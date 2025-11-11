@@ -1,0 +1,9 @@
+<map id="SkipListException" name="SkipListException">
+<area shape="rect" id="node1" title="Базовое исключение для всех исключений SkipList." alt="" coords="355,81,492,108"/>
+<area shape="rect" id="node4" href="$classDuplicateKeyException.html" title="Исключение, выбрасываемое при попытке добавить дублирующийся ключ" alt="" coords="543,5,715,32"/>
+<area shape="rect" id="node5" href="$classEmptyListException.html" title="Исключение, выбрасываемое при операциях с пустым контейнером" alt="" coords="554,56,705,83"/>
+<area shape="rect" id="node6" href="$classInvalidIteratorException.html" title="Исключение, выбрасываемое при работе с невалидным итератором" alt="" coords="540,107,719,133"/>
+<area shape="rect" id="node7" href="$classKeyNotFoundException.html" title="Исключение, выбрасываемое при отсутствии ключа" alt="" coords="543,157,715,184"/>
+<area shape="rect" id="node2" title=" " alt="" coords="168,81,307,108"/>
+<area shape="rect" id="node3" title=" " alt="" coords="5,81,120,108"/>
+</map>

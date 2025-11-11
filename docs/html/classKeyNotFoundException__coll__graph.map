@@ -1,0 +1,6 @@
+<map id="KeyNotFoundException" name="KeyNotFoundException">
+<area shape="rect" id="node1" title="Исключение, выбрасываемое при отсутствии ключа" alt="" coords="5,229,177,256"/>
+<area shape="rect" id="node2" href="$classSkipListException.html" title="Базовое исключение для всех исключений SkipList." alt="" coords="23,155,160,181"/>
+<area shape="rect" id="node3" title=" " alt="" coords="22,80,161,107"/>
+<area shape="rect" id="node4" title=" " alt="" coords="34,5,149,32"/>
+</map>

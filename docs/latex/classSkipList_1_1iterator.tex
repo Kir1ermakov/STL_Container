@@ -1,0 +1,394 @@
+\hypertarget{classSkipList_1_1iterator}{}\doxysection{Skip\+List$<$ Key\+Type, Value\+Type $>$\+::iterator Class Reference}
+\label{classSkipList_1_1iterator}\index{SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}}
+
+
+Итератор для \mbox{\hyperlink{classSkipList}{Skip\+List}}.  
+
+
+
+
+{\ttfamily \#include $<$Skip\+List.\+h$>$}
+
+\doxysubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+using \mbox{\hyperlink{classSkipList_1_1iterator_aaee583a7a3dce6a0984d084e9884d5cf}{iterator\+\_\+category}} = std\+::bidirectional\+\_\+iterator\+\_\+tag
+\item 
+using \mbox{\hyperlink{classSkipList_1_1iterator_a0ba10d27efacfd35e1c61f9e2c72e5d8}{value\+\_\+type}} = std\+::pair$<$ const Key\+Type, Value\+Type $>$
+\item 
+using \mbox{\hyperlink{classSkipList_1_1iterator_adb028f688370bdc656371b07c661dc42}{difference\+\_\+type}} = std\+::ptrdiff\+\_\+t
+\item 
+using \mbox{\hyperlink{classSkipList_1_1iterator_aae9a122339ec32b6d01c7f0f8aa0c807}{pointer}} = \mbox{\hyperlink{classSkipList_1_1iterator_a0ba10d27efacfd35e1c61f9e2c72e5d8}{value\+\_\+type}} $\ast$
+\item 
+using \mbox{\hyperlink{classSkipList_1_1iterator_ad67a9c8f9588fec690ba6a7901f75ce3}{reference}} = \mbox{\hyperlink{classSkipList_1_1iterator_a0ba10d27efacfd35e1c61f9e2c72e5d8}{value\+\_\+type}} \&
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classSkipList_1_1iterator_ae827ff0c2d8a163516c2fd1344b63943}{iterator}} ()
+\item 
+\mbox{\hyperlink{classSkipList_1_1iterator_aa288c3a961969c5d1884ab273463acae}{iterator}} (\mbox{\hyperlink{classSkipList}{Skip\+List}} $\ast$cont, Node $\ast$n)
+\item 
+\mbox{\hyperlink{classSkipList_1_1iterator_a3d0498b2a7cc6ae85d370e7fb63a0eda}{iterator}} (const \mbox{\hyperlink{classSkipList_1_1iterator}{iterator}} \&other)
+\item 
+\mbox{\hyperlink{classSkipList_1_1iterator}{iterator}} \& \mbox{\hyperlink{classSkipList_1_1iterator_a9a47594ee9aa8bc937dda3e9da7c1a8f}{operator=}} (const \mbox{\hyperlink{classSkipList_1_1iterator}{iterator}} \&other)
+\item 
+\mbox{\hyperlink{classSkipList_1_1iterator_a0ba10d27efacfd35e1c61f9e2c72e5d8}{value\+\_\+type}} \mbox{\hyperlink{classSkipList_1_1iterator_a9f38b81da5cd60c7a75f7057eb8b2d60}{operator$\ast$}} () const
+\item 
+\mbox{\hyperlink{classSkipList_1_1iterator_a0ba10d27efacfd35e1c61f9e2c72e5d8}{value\+\_\+type}} $\ast$ \mbox{\hyperlink{classSkipList_1_1iterator_a286fb23589bdcc08b18c35a07d1ebd13}{operator-\/$>$}} () const
+\item 
+\mbox{\hyperlink{classSkipList_1_1iterator}{iterator}} \& \mbox{\hyperlink{classSkipList_1_1iterator_ad835520854abd3b65663156e8eeb9507}{operator++}} ()
+\item 
+\mbox{\hyperlink{classSkipList_1_1iterator}{iterator}} \& \mbox{\hyperlink{classSkipList_1_1iterator_af310b566446c68dddfa2864007e155fd}{operator-\/-\/}} ()
+\item 
+\mbox{\hyperlink{classSkipList_1_1iterator}{iterator}} \mbox{\hyperlink{classSkipList_1_1iterator_a4c64ffab8887eadf1b6b4f9318bf91f3}{operator++}} (int)
+\item 
+\mbox{\hyperlink{classSkipList_1_1iterator}{iterator}} \mbox{\hyperlink{classSkipList_1_1iterator_aaf0af8009888bb238af4cf0e6f051c1a}{operator-\/-\/}} (int)
+\item 
+bool \mbox{\hyperlink{classSkipList_1_1iterator_a818c02a342b1169c71d81415f8c7161b}{operator==}} (const \mbox{\hyperlink{classSkipList_1_1iterator}{iterator}} \&other) const
+\item 
+bool \mbox{\hyperlink{classSkipList_1_1iterator_af1196a1995c89a9e200f25e801d91ed4}{operator!=}} (const \mbox{\hyperlink{classSkipList_1_1iterator}{iterator}} \&other) const
+\item 
+\mbox{\hyperlink{classSkipList_1_1iterator}{iterator}} \& \mbox{\hyperlink{classSkipList_1_1iterator_a551b3b876a8b0756eb183e0152457526}{operator+=}} (\mbox{\hyperlink{classSkipList_1_1iterator_adb028f688370bdc656371b07c661dc42}{difference\+\_\+type}} n)
+\item 
+\mbox{\hyperlink{classSkipList_1_1iterator}{iterator}} \& \mbox{\hyperlink{classSkipList_1_1iterator_a2856179be2d2b6ebc88a12de979b2ed9}{operator-\/=}} (\mbox{\hyperlink{classSkipList_1_1iterator_adb028f688370bdc656371b07c661dc42}{difference\+\_\+type}} n)
+\item 
+\mbox{\hyperlink{classSkipList_1_1iterator}{iterator}} \mbox{\hyperlink{classSkipList_1_1iterator_a23dd2925d127d1cca97cec95c407d3be}{operator+}} (\mbox{\hyperlink{classSkipList_1_1iterator_adb028f688370bdc656371b07c661dc42}{difference\+\_\+type}} n) const
+\item 
+\mbox{\hyperlink{classSkipList_1_1iterator}{iterator}} \mbox{\hyperlink{classSkipList_1_1iterator_accb6dfddaceaf73795e516046f97599e}{operator-\/}} (\mbox{\hyperlink{classSkipList_1_1iterator_adb028f688370bdc656371b07c661dc42}{difference\+\_\+type}} n) const
+\item 
+\mbox{\hyperlink{classSkipList_1_1iterator_adb028f688370bdc656371b07c661dc42}{difference\+\_\+type}} \mbox{\hyperlink{classSkipList_1_1iterator_a767e19e72b55ac51cb5b5b387d89ebe6}{operator-\/}} (const \mbox{\hyperlink{classSkipList_1_1iterator}{iterator}} \&other) const
+\item 
+bool \mbox{\hyperlink{classSkipList_1_1iterator_aa426f30da1e953bcbd7c9e6b01208a07}{operator$<$}} (const \mbox{\hyperlink{classSkipList_1_1iterator}{iterator}} \&other) const
+\item 
+bool \mbox{\hyperlink{classSkipList_1_1iterator_a4ef51aa2e11200af249f4a4477e4f821}{operator$>$}} (const \mbox{\hyperlink{classSkipList_1_1iterator}{iterator}} \&other) const
+\item 
+bool \mbox{\hyperlink{classSkipList_1_1iterator_a2dcb349ef89bbd74d210ddab14255745}{operator$<$=}} (const \mbox{\hyperlink{classSkipList_1_1iterator}{iterator}} \&other) const
+\item 
+bool \mbox{\hyperlink{classSkipList_1_1iterator_a95f9845a5b4f233bd89dbb7385c0d3c8}{operator$>$=}} (const \mbox{\hyperlink{classSkipList_1_1iterator}{iterator}} \&other) const
+\item 
+\mbox{\hyperlink{classSkipList_1_1iterator_abccfbe691775bda63762365439d43fb5}{operator bool}} () const
+\item 
+const Key\+Type \& \mbox{\hyperlink{classSkipList_1_1iterator_a0c674cf56509deedd5bcfbea6ee3bad5}{key}} () const
+\item 
+Value\+Type \& \mbox{\hyperlink{classSkipList_1_1iterator_a89c06670efa269377ffb622b0d9d9bb4}{value}} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Friends}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classSkipList_1_1iterator_ac126981346d56d95dbdb4f443365265b}{Skip\+List}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename Key\+Type, typename Value\+Type$>$\newline
+class Skip\+List$<$ Key\+Type, Value\+Type $>$\+::iterator}
+
+Итератор для \mbox{\hyperlink{classSkipList}{Skip\+List}}. 
+
+Полностью совместим со стандартными итераторами STL. Поддерживает bidirectional iterator концепт C++20.
+
+\begin{DoxyNote}{Note}
+Итератор инвалидируется при изменении контейнера 
+
+Поддерживает все стандартные операции\+: ++, --, +, -\/, +=, -\/= 
+\end{DoxyNote}
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+
+
+\doxysubsection{Member Typedef Documentation}
+\mbox{\Hypertarget{classSkipList_1_1iterator_adb028f688370bdc656371b07c661dc42}\label{classSkipList_1_1iterator_adb028f688370bdc656371b07c661dc42}} 
+\index{SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}!difference\_type@{difference\_type}}
+\index{difference\_type@{difference\_type}!SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}}
+\doxysubsubsection{\texorpdfstring{difference\_type}{difference\_type}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+using \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::\mbox{\hyperlink{classSkipList_1_1iterator_adb028f688370bdc656371b07c661dc42}{iterator\+::difference\+\_\+type}} =  std\+::ptrdiff\+\_\+t}
+
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+\mbox{\Hypertarget{classSkipList_1_1iterator_aaee583a7a3dce6a0984d084e9884d5cf}\label{classSkipList_1_1iterator_aaee583a7a3dce6a0984d084e9884d5cf}} 
+\index{SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}!iterator\_category@{iterator\_category}}
+\index{iterator\_category@{iterator\_category}!SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}}
+\doxysubsubsection{\texorpdfstring{iterator\_category}{iterator\_category}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+using \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::\mbox{\hyperlink{classSkipList_1_1iterator_aaee583a7a3dce6a0984d084e9884d5cf}{iterator\+::iterator\+\_\+category}} =  std\+::bidirectional\+\_\+iterator\+\_\+tag}
+
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+\mbox{\Hypertarget{classSkipList_1_1iterator_aae9a122339ec32b6d01c7f0f8aa0c807}\label{classSkipList_1_1iterator_aae9a122339ec32b6d01c7f0f8aa0c807}} 
+\index{SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}!pointer@{pointer}}
+\index{pointer@{pointer}!SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}}
+\doxysubsubsection{\texorpdfstring{pointer}{pointer}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+using \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::\mbox{\hyperlink{classSkipList_1_1iterator_aae9a122339ec32b6d01c7f0f8aa0c807}{iterator\+::pointer}} =  \mbox{\hyperlink{classSkipList_1_1iterator_a0ba10d27efacfd35e1c61f9e2c72e5d8}{value\+\_\+type}}$\ast$}
+
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+\mbox{\Hypertarget{classSkipList_1_1iterator_ad67a9c8f9588fec690ba6a7901f75ce3}\label{classSkipList_1_1iterator_ad67a9c8f9588fec690ba6a7901f75ce3}} 
+\index{SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}!reference@{reference}}
+\index{reference@{reference}!SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}}
+\doxysubsubsection{\texorpdfstring{reference}{reference}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+using \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::\mbox{\hyperlink{classSkipList_1_1iterator_ad67a9c8f9588fec690ba6a7901f75ce3}{iterator\+::reference}} =  \mbox{\hyperlink{classSkipList_1_1iterator_a0ba10d27efacfd35e1c61f9e2c72e5d8}{value\+\_\+type}}\&}
+
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+\mbox{\Hypertarget{classSkipList_1_1iterator_a0ba10d27efacfd35e1c61f9e2c72e5d8}\label{classSkipList_1_1iterator_a0ba10d27efacfd35e1c61f9e2c72e5d8}} 
+\index{SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}!value\_type@{value\_type}}
+\index{value\_type@{value\_type}!SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}}
+\doxysubsubsection{\texorpdfstring{value\_type}{value\_type}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+using \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::\mbox{\hyperlink{classSkipList_1_1iterator_a0ba10d27efacfd35e1c61f9e2c72e5d8}{iterator\+::value\+\_\+type}} =  std\+::pair$<$const Key\+Type, Value\+Type$>$}
+
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classSkipList_1_1iterator_ae827ff0c2d8a163516c2fd1344b63943}\label{classSkipList_1_1iterator_ae827ff0c2d8a163516c2fd1344b63943}} 
+\index{SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}!iterator@{iterator}}
+\index{iterator@{iterator}!SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}}
+\doxysubsubsection{\texorpdfstring{iterator()}{iterator()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+\mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::iterator\+::iterator (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+\mbox{\Hypertarget{classSkipList_1_1iterator_aa288c3a961969c5d1884ab273463acae}\label{classSkipList_1_1iterator_aa288c3a961969c5d1884ab273463acae}} 
+\index{SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}!iterator@{iterator}}
+\index{iterator@{iterator}!SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}}
+\doxysubsubsection{\texorpdfstring{iterator()}{iterator()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+\mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::iterator\+::iterator (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classSkipList}{Skip\+List}} $\ast$}]{cont,  }\item[{Node $\ast$}]{n }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classSkipList_1_1iterator_a3d0498b2a7cc6ae85d370e7fb63a0eda}\label{classSkipList_1_1iterator_a3d0498b2a7cc6ae85d370e7fb63a0eda}} 
+\index{SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}!iterator@{iterator}}
+\index{iterator@{iterator}!SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}}
+\doxysubsubsection{\texorpdfstring{iterator()}{iterator()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+\mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::iterator\+::iterator (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classSkipList_1_1iterator}{iterator}} \&}]{other }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classSkipList_1_1iterator_a0c674cf56509deedd5bcfbea6ee3bad5}\label{classSkipList_1_1iterator_a0c674cf56509deedd5bcfbea6ee3bad5}} 
+\index{SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}!key@{key}}
+\index{key@{key}!SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}}
+\doxysubsubsection{\texorpdfstring{key()}{key()}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+const Key\+Type\& \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::iterator\+::key (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+\mbox{\Hypertarget{classSkipList_1_1iterator_abccfbe691775bda63762365439d43fb5}\label{classSkipList_1_1iterator_abccfbe691775bda63762365439d43fb5}} 
+\index{SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}!operator bool@{operator bool}}
+\index{operator bool@{operator bool}!SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}}
+\doxysubsubsection{\texorpdfstring{operator bool()}{operator bool()}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+\mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::iterator\+::operator bool (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+\mbox{\Hypertarget{classSkipList_1_1iterator_af1196a1995c89a9e200f25e801d91ed4}\label{classSkipList_1_1iterator_af1196a1995c89a9e200f25e801d91ed4}} 
+\index{SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}!operator"!=@{operator"!=}}
+\index{operator"!=@{operator"!=}!SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}}
+\doxysubsubsection{\texorpdfstring{operator"!=()}{operator!=()}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+bool \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::iterator\+::operator!= (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classSkipList_1_1iterator}{iterator}} \&}]{other }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+\mbox{\Hypertarget{classSkipList_1_1iterator_a9f38b81da5cd60c7a75f7057eb8b2d60}\label{classSkipList_1_1iterator_a9f38b81da5cd60c7a75f7057eb8b2d60}} 
+\index{SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}!operator$\ast$@{operator$\ast$}}
+\index{operator$\ast$@{operator$\ast$}!SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}}
+\doxysubsubsection{\texorpdfstring{operator$\ast$()}{operator*()}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+\mbox{\hyperlink{classSkipList_1_1iterator_a0ba10d27efacfd35e1c61f9e2c72e5d8}{value\+\_\+type}} \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::iterator\+::operator$\ast$ (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+\mbox{\Hypertarget{classSkipList_1_1iterator_a23dd2925d127d1cca97cec95c407d3be}\label{classSkipList_1_1iterator_a23dd2925d127d1cca97cec95c407d3be}} 
+\index{SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}!operator+@{operator+}}
+\index{operator+@{operator+}!SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}}
+\doxysubsubsection{\texorpdfstring{operator+()}{operator+()}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+\mbox{\hyperlink{classSkipList_1_1iterator}{iterator}} \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::iterator\+::operator+ (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classSkipList_1_1iterator_adb028f688370bdc656371b07c661dc42}{difference\+\_\+type}}}]{n }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+\mbox{\Hypertarget{classSkipList_1_1iterator_ad835520854abd3b65663156e8eeb9507}\label{classSkipList_1_1iterator_ad835520854abd3b65663156e8eeb9507}} 
+\index{SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}!operator++@{operator++}}
+\index{operator++@{operator++}!SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}}
+\doxysubsubsection{\texorpdfstring{operator++()}{operator++()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+\mbox{\hyperlink{classSkipList_1_1iterator}{iterator}}\& \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::iterator\+::operator++ (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+\mbox{\Hypertarget{classSkipList_1_1iterator_a4c64ffab8887eadf1b6b4f9318bf91f3}\label{classSkipList_1_1iterator_a4c64ffab8887eadf1b6b4f9318bf91f3}} 
+\index{SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}!operator++@{operator++}}
+\index{operator++@{operator++}!SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}}
+\doxysubsubsection{\texorpdfstring{operator++()}{operator++()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+\mbox{\hyperlink{classSkipList_1_1iterator}{iterator}} \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::iterator\+::operator++ (\begin{DoxyParamCaption}\item[{int}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classSkipList_1_1iterator_a551b3b876a8b0756eb183e0152457526}\label{classSkipList_1_1iterator_a551b3b876a8b0756eb183e0152457526}} 
+\index{SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}!operator+=@{operator+=}}
+\index{operator+=@{operator+=}!SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}}
+\doxysubsubsection{\texorpdfstring{operator+=()}{operator+=()}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+\mbox{\hyperlink{classSkipList_1_1iterator}{iterator}}\& \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::iterator\+::operator+= (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classSkipList_1_1iterator_adb028f688370bdc656371b07c661dc42}{difference\+\_\+type}}}]{n }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+\mbox{\Hypertarget{classSkipList_1_1iterator_a767e19e72b55ac51cb5b5b387d89ebe6}\label{classSkipList_1_1iterator_a767e19e72b55ac51cb5b5b387d89ebe6}} 
+\index{SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}!operator-\/@{operator-\/}}
+\index{operator-\/@{operator-\/}!SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}}
+\doxysubsubsection{\texorpdfstring{operator-\/()}{operator-()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+\mbox{\hyperlink{classSkipList_1_1iterator_adb028f688370bdc656371b07c661dc42}{difference\+\_\+type}} \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::iterator\+::operator-\/ (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classSkipList_1_1iterator}{iterator}} \&}]{other }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classSkipList_1_1iterator_accb6dfddaceaf73795e516046f97599e}\label{classSkipList_1_1iterator_accb6dfddaceaf73795e516046f97599e}} 
+\index{SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}!operator-\/@{operator-\/}}
+\index{operator-\/@{operator-\/}!SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}}
+\doxysubsubsection{\texorpdfstring{operator-\/()}{operator-()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+\mbox{\hyperlink{classSkipList_1_1iterator}{iterator}} \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::iterator\+::operator-\/ (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classSkipList_1_1iterator_adb028f688370bdc656371b07c661dc42}{difference\+\_\+type}}}]{n }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+\mbox{\Hypertarget{classSkipList_1_1iterator_af310b566446c68dddfa2864007e155fd}\label{classSkipList_1_1iterator_af310b566446c68dddfa2864007e155fd}} 
+\index{SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}!operator-\/-\/@{operator-\/-\/}}
+\index{operator-\/-\/@{operator-\/-\/}!SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}}
+\doxysubsubsection{\texorpdfstring{operator-\/-\/()}{operator--()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+\mbox{\hyperlink{classSkipList_1_1iterator}{iterator}}\& \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::iterator\+::operator-\/-\/ (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+\mbox{\Hypertarget{classSkipList_1_1iterator_aaf0af8009888bb238af4cf0e6f051c1a}\label{classSkipList_1_1iterator_aaf0af8009888bb238af4cf0e6f051c1a}} 
+\index{SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}!operator-\/-\/@{operator-\/-\/}}
+\index{operator-\/-\/@{operator-\/-\/}!SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}}
+\doxysubsubsection{\texorpdfstring{operator-\/-\/()}{operator--()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+\mbox{\hyperlink{classSkipList_1_1iterator}{iterator}} \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::iterator\+::operator-\/-\/ (\begin{DoxyParamCaption}\item[{int}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classSkipList_1_1iterator_a2856179be2d2b6ebc88a12de979b2ed9}\label{classSkipList_1_1iterator_a2856179be2d2b6ebc88a12de979b2ed9}} 
+\index{SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}!operator-\/=@{operator-\/=}}
+\index{operator-\/=@{operator-\/=}!SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}}
+\doxysubsubsection{\texorpdfstring{operator-\/=()}{operator-=()}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+\mbox{\hyperlink{classSkipList_1_1iterator}{iterator}}\& \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::iterator\+::operator-\/= (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classSkipList_1_1iterator_adb028f688370bdc656371b07c661dc42}{difference\+\_\+type}}}]{n }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+\mbox{\Hypertarget{classSkipList_1_1iterator_a286fb23589bdcc08b18c35a07d1ebd13}\label{classSkipList_1_1iterator_a286fb23589bdcc08b18c35a07d1ebd13}} 
+\index{SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}!operator-\/$>$@{operator-\/$>$}}
+\index{operator-\/$>$@{operator-\/$>$}!SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}}
+\doxysubsubsection{\texorpdfstring{operator-\/$>$()}{operator->()}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+\mbox{\hyperlink{classSkipList_1_1iterator_a0ba10d27efacfd35e1c61f9e2c72e5d8}{value\+\_\+type}}$\ast$ \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::iterator\+::operator-\/$>$ (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+\mbox{\Hypertarget{classSkipList_1_1iterator_aa426f30da1e953bcbd7c9e6b01208a07}\label{classSkipList_1_1iterator_aa426f30da1e953bcbd7c9e6b01208a07}} 
+\index{SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}!operator$<$@{operator$<$}}
+\index{operator$<$@{operator$<$}!SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}}
+\doxysubsubsection{\texorpdfstring{operator$<$()}{operator<()}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+bool \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::iterator\+::operator$<$ (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classSkipList_1_1iterator}{iterator}} \&}]{other }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+\mbox{\Hypertarget{classSkipList_1_1iterator_a2dcb349ef89bbd74d210ddab14255745}\label{classSkipList_1_1iterator_a2dcb349ef89bbd74d210ddab14255745}} 
+\index{SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}!operator$<$=@{operator$<$=}}
+\index{operator$<$=@{operator$<$=}!SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}}
+\doxysubsubsection{\texorpdfstring{operator$<$=()}{operator<=()}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+bool \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::iterator\+::operator$<$= (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classSkipList_1_1iterator}{iterator}} \&}]{other }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+\mbox{\Hypertarget{classSkipList_1_1iterator_a9a47594ee9aa8bc937dda3e9da7c1a8f}\label{classSkipList_1_1iterator_a9a47594ee9aa8bc937dda3e9da7c1a8f}} 
+\index{SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}!operator=@{operator=}}
+\index{operator=@{operator=}!SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+\mbox{\hyperlink{classSkipList_1_1iterator}{iterator}}\& \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::iterator\+::operator= (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classSkipList_1_1iterator}{iterator}} \&}]{other }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+\mbox{\Hypertarget{classSkipList_1_1iterator_a818c02a342b1169c71d81415f8c7161b}\label{classSkipList_1_1iterator_a818c02a342b1169c71d81415f8c7161b}} 
+\index{SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}!operator==@{operator==}}
+\index{operator==@{operator==}!SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}}
+\doxysubsubsection{\texorpdfstring{operator==()}{operator==()}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+bool \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::iterator\+::operator== (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classSkipList_1_1iterator}{iterator}} \&}]{other }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+\mbox{\Hypertarget{classSkipList_1_1iterator_a4ef51aa2e11200af249f4a4477e4f821}\label{classSkipList_1_1iterator_a4ef51aa2e11200af249f4a4477e4f821}} 
+\index{SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}!operator$>$@{operator$>$}}
+\index{operator$>$@{operator$>$}!SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}}
+\doxysubsubsection{\texorpdfstring{operator$>$()}{operator>()}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+bool \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::iterator\+::operator$>$ (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classSkipList_1_1iterator}{iterator}} \&}]{other }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+\mbox{\Hypertarget{classSkipList_1_1iterator_a95f9845a5b4f233bd89dbb7385c0d3c8}\label{classSkipList_1_1iterator_a95f9845a5b4f233bd89dbb7385c0d3c8}} 
+\index{SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}!operator$>$=@{operator$>$=}}
+\index{operator$>$=@{operator$>$=}!SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}}
+\doxysubsubsection{\texorpdfstring{operator$>$=()}{operator>=()}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+bool \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::iterator\+::operator$>$= (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classSkipList_1_1iterator}{iterator}} \&}]{other }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+\mbox{\Hypertarget{classSkipList_1_1iterator_a89c06670efa269377ffb622b0d9d9bb4}\label{classSkipList_1_1iterator_a89c06670efa269377ffb622b0d9d9bb4}} 
+\index{SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}!value@{value}}
+\index{value@{value}!SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}}
+\doxysubsubsection{\texorpdfstring{value()}{value()}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+Value\+Type\& \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::iterator\+::value (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+
+
+\doxysubsection{Friends And Related Function Documentation}
+\mbox{\Hypertarget{classSkipList_1_1iterator_ac126981346d56d95dbdb4f443365265b}\label{classSkipList_1_1iterator_ac126981346d56d95dbdb4f443365265b}} 
+\index{SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}!SkipList@{SkipList}}
+\index{SkipList@{SkipList}!SkipList$<$ KeyType, ValueType $>$::iterator@{SkipList$<$ KeyType, ValueType $>$::iterator}}
+\doxysubsubsection{\texorpdfstring{SkipList}{SkipList}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+friend class \mbox{\hyperlink{classSkipList}{Skip\+List}}\hspace{0.3cm}{\ttfamily [friend]}}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{SkipList_8h}{Skip\+List.\+h}}\end{DoxyCompactItemize}

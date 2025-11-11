@@ -1,0 +1,626 @@
+\hypertarget{classSkipList}{}\doxysection{Skip\+List$<$ Key\+Type, Value\+Type $>$ Class Template Reference}
+\label{classSkipList}\index{SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}}
+
+
+{\ttfamily \#include $<$Skip\+List.\+h$>$}
+
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classSkipList_1_1const__iterator}{const\+\_\+iterator}}
+\item 
+class \mbox{\hyperlink{classSkipList_1_1iterator}{iterator}}
+\begin{DoxyCompactList}\small\item\em Итератор для \mbox{\hyperlink{classSkipList}{Skip\+List}}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classSkipList_a1a54470aa15961bce48095569d3dc5e7}{Skip\+List}} (size\+\_\+t max\+Level=16, double skip\+Prob=0.\+5)
+\begin{DoxyCompactList}\small\item\em Конструктор \mbox{\hyperlink{classSkipList}{Skip\+List}}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classSkipList_aa66e47b4f5dea9595f3f8beada568906}{$\sim$\+Skip\+List}} ()
+\begin{DoxyCompactList}\small\item\em Деструктор \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classSkipList_a61b738a033de2ee3ff3d4779c156e46d}{Skip\+List}} (const \mbox{\hyperlink{classSkipList}{Skip\+List}} \&other)
+\begin{DoxyCompactList}\small\item\em Копирующий конструктор \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classSkipList}{Skip\+List}} \& \mbox{\hyperlink{classSkipList_a835cf2f0da6735857daae666b4429309}{operator=}} (const \mbox{\hyperlink{classSkipList}{Skip\+List}} \&other)
+\begin{DoxyCompactList}\small\item\em Оператор присваивания \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classSkipList_1_1iterator}{iterator}} \mbox{\hyperlink{classSkipList_aeeb94f9610db4e22d7837e7f405efc13}{begin}} ()
+\begin{DoxyCompactList}\small\item\em Возвращает итератор на первый элемент \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classSkipList_1_1iterator}{iterator}} \mbox{\hyperlink{classSkipList_affb364a981e9acc92eedbe947a74faf5}{end}} ()
+\begin{DoxyCompactList}\small\item\em Возвращает итератор на элемент после последнего \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classSkipList_1_1const__iterator}{const\+\_\+iterator}} \mbox{\hyperlink{classSkipList_ac43516184d2c811643ff3fb670f71a17}{begin}} () const
+\begin{DoxyCompactList}\small\item\em Возвращает const итератор на первый элемент \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classSkipList_1_1const__iterator}{const\+\_\+iterator}} \mbox{\hyperlink{classSkipList_a278cfd208aa926e956130a489cf2357b}{end}} () const
+\begin{DoxyCompactList}\small\item\em Возвращает const итератор на элемент после последнего \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classSkipList_1_1const__iterator}{const\+\_\+iterator}} \mbox{\hyperlink{classSkipList_a2b1e4f68acfc87ac70825cfd08ae2bc2}{cbegin}} () const
+\begin{DoxyCompactList}\small\item\em Возвращает const итератор на первый элемент \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classSkipList_1_1const__iterator}{const\+\_\+iterator}} \mbox{\hyperlink{classSkipList_a162b22a8211e33aefdf794b9dd47236f}{cend}} () const
+\begin{DoxyCompactList}\small\item\em Возвращает const итератор на элемент после последнего \end{DoxyCompactList}\item 
+std\+::pair$<$ \mbox{\hyperlink{classSkipList_1_1iterator}{iterator}}, bool $>$ \mbox{\hyperlink{classSkipList_a1f73ab0d1d2088eba37eb32ccf7a86de}{insert}} (const Key\+Type \&key, const Value\+Type \&value)
+\item 
+void \mbox{\hyperlink{classSkipList_a806dae7151fe8d34cdc157b8c7b56025}{add}} (const Key\+Type \&key, const Value\+Type \&value)
+\begin{DoxyCompactList}\small\item\em Добавляет элемент в контейнер \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSkipList_abac1f36b5989279ae088bc33d890935a}{erase}} (const Key\+Type \&key)
+\begin{DoxyCompactList}\small\item\em Удаляет элемент по ключу \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classSkipList_1_1iterator}{iterator}} \mbox{\hyperlink{classSkipList_a19643998cbc0d7df22a04a525f19fa7f}{erase}} (\mbox{\hyperlink{classSkipList_1_1iterator}{iterator}} pos)
+\begin{DoxyCompactList}\small\item\em Удаляет элемент по итератору \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classSkipList_1_1iterator}{iterator}} \mbox{\hyperlink{classSkipList_a290f093e3e120cfb0dc9281091aedfaf}{find}} (const Key\+Type \&key)
+\begin{DoxyCompactList}\small\item\em Находит элемент по ключу \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classSkipList_1_1const__iterator}{const\+\_\+iterator}} \mbox{\hyperlink{classSkipList_abb5ea25f09c0e693a0977bbcdd052d38}{find}} (const Key\+Type \&key) const
+\begin{DoxyCompactList}\small\item\em Находит элемент по ключу (const версия) \end{DoxyCompactList}\item 
+Value\+Type \& \mbox{\hyperlink{classSkipList_a807fbd30261ca3e3ed2d08b5869ecfc5}{operator\mbox{[}$\,$\mbox{]}}} (const Key\+Type \&key)
+\begin{DoxyCompactList}\small\item\em Оператор доступа по ключу \end{DoxyCompactList}\item 
+const Value\+Type \& \mbox{\hyperlink{classSkipList_ad76541a88314f83880da3345d78cbf32}{operator\mbox{[}$\,$\mbox{]}}} (const Key\+Type \&key) const
+\begin{DoxyCompactList}\small\item\em Оператор доступа по ключу (const версия) \end{DoxyCompactList}\item 
+Value\+Type \& \mbox{\hyperlink{classSkipList_abf866c85f6394f8670a38fba55c0eb5f}{at}} (const Key\+Type \&key)
+\begin{DoxyCompactList}\small\item\em Доступ к элементу по ключу с проверкой \end{DoxyCompactList}\item 
+const Value\+Type \& \mbox{\hyperlink{classSkipList_ab091cdf4293688d74cc77c0f0e4de0b0}{at}} (const Key\+Type \&key) const
+\begin{DoxyCompactList}\small\item\em Доступ к элементу по ключу с проверкой (const версия) \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classSkipList_a1c0d6870ecd8bf1d831695c6cac5429e}{contains}} (const Key\+Type \&key) const
+\begin{DoxyCompactList}\small\item\em Проверяет наличие ключа в контейнере \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{classSkipList_a6843622e88acde23255bdac77a97ee7e}{size}} () const
+\begin{DoxyCompactList}\small\item\em Возвращает количество элементов в контейнере \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classSkipList_a9be2b29a63a6d471129354640d24ebc5}{empty}} () const
+\begin{DoxyCompactList}\small\item\em Проверяет, пуст ли контейнер \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSkipList_a26fc3e323541955c205b06fb6ecf75da}{clear}} ()
+\begin{DoxyCompactList}\small\item\em Очищает контейнер, удаляя все элементы \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSkipList_ac0c5abbc47ae78454cde9b17feaeca61}{swap}} (\mbox{\hyperlink{classSkipList}{Skip\+List}} \&other) noexcept
+\begin{DoxyCompactList}\small\item\em Обменивает содержимое двух контейнеров \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename Key\+Type, typename Value\+Type$>$\newline
+class Skip\+List$<$ Key\+Type, Value\+Type $>$}
+
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classSkipList_a1a54470aa15961bce48095569d3dc5e7}\label{classSkipList_a1a54470aa15961bce48095569d3dc5e7}} 
+\index{SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}!SkipList@{SkipList}}
+\index{SkipList@{SkipList}!SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}}
+\doxysubsubsection{\texorpdfstring{SkipList()}{SkipList()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+\mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::\mbox{\hyperlink{classSkipList}{Skip\+List}} (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{max\+Level = {\ttfamily 16},  }\item[{double}]{skip\+Prob = {\ttfamily 0.5} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+
+
+Конструктор \mbox{\hyperlink{classSkipList}{Skip\+List}}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em max\+Level} & Максимальный уровень списка (по умолчанию 16) \\
+\hline
+{\em skip\+Prob} & Вероятность повышения уровня (0 $<$ skip\+Prob $<$ 1, по умолчанию 0.\+5)\\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std\+::invalid\+\_\+argument} & если skip\+Prob не в диапазоне (0, 1)\\
+\hline
+\end{DoxyExceptions}
+\begin{DoxyNote}{Note}
+Больший max\+Level увеличивает скорость поиска, но требует больше памяти 
+
+skip\+Prob влияет на баланс между скоростью и использованием памяти 
+\end{DoxyNote}
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+\mbox{\Hypertarget{classSkipList_aa66e47b4f5dea9595f3f8beada568906}\label{classSkipList_aa66e47b4f5dea9595f3f8beada568906}} 
+\index{SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}!````~SkipList@{$\sim$SkipList}}
+\index{````~SkipList@{$\sim$SkipList}!SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}}
+\doxysubsubsection{\texorpdfstring{$\sim$SkipList()}{~SkipList()}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+\mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::$\sim$\mbox{\hyperlink{classSkipList}{Skip\+List}} (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Деструктор 
+
+Автоматически очищает все элементы контейнера. \begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+\mbox{\Hypertarget{classSkipList_a61b738a033de2ee3ff3d4779c156e46d}\label{classSkipList_a61b738a033de2ee3ff3d4779c156e46d}} 
+\index{SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}!SkipList@{SkipList}}
+\index{SkipList@{SkipList}!SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}}
+\doxysubsubsection{\texorpdfstring{SkipList()}{SkipList()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+\mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::\mbox{\hyperlink{classSkipList}{Skip\+List}} (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$ \&}]{other }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Копирующий конструктор 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & Контейнер для копирования\\
+\hline
+\end{DoxyParams}
+Создает копию контейнера со всеми элементами. 
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classSkipList_a806dae7151fe8d34cdc157b8c7b56025}\label{classSkipList_a806dae7151fe8d34cdc157b8c7b56025}} 
+\index{SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}!add@{add}}
+\index{add@{add}!SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}}
+\doxysubsubsection{\texorpdfstring{add()}{add()}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+void \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::add (\begin{DoxyParamCaption}\item[{const Key\+Type \&}]{key,  }\item[{const Value\+Type \&}]{value }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Добавляет элемент в контейнер 
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & Ключ элемента \\
+\hline
+{\em value} & Значение элемента\\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em \mbox{\hyperlink{classDuplicateKeyException}{Duplicate\+Key\+Exception}}} & если ключ уже существует\\
+\hline
+\end{DoxyExceptions}
+\begin{DoxyNote}{Note}
+Отличается от \mbox{\hyperlink{classSkipList_a1f73ab0d1d2088eba37eb32ccf7a86de}{insert()}} тем, что бросает исключение при дубликате 
+
+Сложность\+: O(log n) в среднем 
+\end{DoxyNote}
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+\mbox{\Hypertarget{classSkipList_abf866c85f6394f8670a38fba55c0eb5f}\label{classSkipList_abf866c85f6394f8670a38fba55c0eb5f}} 
+\index{SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}!at@{at}}
+\index{at@{at}!SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}}
+\doxysubsubsection{\texorpdfstring{at()}{at()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+Value\+Type\& \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::at (\begin{DoxyParamCaption}\item[{const Key\+Type \&}]{key }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Доступ к элементу по ключу с проверкой 
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & Ключ элемента \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Ссылка на значение элемента
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em \mbox{\hyperlink{classKeyNotFoundException}{Key\+Not\+Found\+Exception}}} & если ключ не найден\\
+\hline
+\end{DoxyExceptions}
+\begin{DoxyNote}{Note}
+Отличается от operator\mbox{[}\mbox{]} тем, что всегда бросает исключение при отсутствии ключа 
+
+Сложность\+: O(log n) в среднем 
+\end{DoxyNote}
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+\mbox{\Hypertarget{classSkipList_ab091cdf4293688d74cc77c0f0e4de0b0}\label{classSkipList_ab091cdf4293688d74cc77c0f0e4de0b0}} 
+\index{SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}!at@{at}}
+\index{at@{at}!SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}}
+\doxysubsubsection{\texorpdfstring{at()}{at()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+const Value\+Type\& \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::at (\begin{DoxyParamCaption}\item[{const Key\+Type \&}]{key }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Доступ к элементу по ключу с проверкой (const версия) 
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & Ключ элемента \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Константная ссылка на значение элемента
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em \mbox{\hyperlink{classKeyNotFoundException}{Key\+Not\+Found\+Exception}}} & если ключ не найден \\
+\hline
+\end{DoxyExceptions}
+\mbox{\Hypertarget{classSkipList_aeeb94f9610db4e22d7837e7f405efc13}\label{classSkipList_aeeb94f9610db4e22d7837e7f405efc13}} 
+\index{SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}!begin@{begin}}
+\index{begin@{begin}!SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}}
+\doxysubsubsection{\texorpdfstring{begin()}{begin()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+\mbox{\hyperlink{classSkipList_1_1iterator}{iterator}} \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::begin (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Возвращает итератор на первый элемент 
+
+\begin{DoxyReturn}{Returns}
+iterator указывающий на первый элемент 
+\end{DoxyReturn}
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+\mbox{\Hypertarget{classSkipList_ac43516184d2c811643ff3fb670f71a17}\label{classSkipList_ac43516184d2c811643ff3fb670f71a17}} 
+\index{SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}!begin@{begin}}
+\index{begin@{begin}!SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}}
+\doxysubsubsection{\texorpdfstring{begin()}{begin()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+\mbox{\hyperlink{classSkipList_1_1const__iterator}{const\+\_\+iterator}} \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::begin (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Возвращает const итератор на первый элемент 
+
+\begin{DoxyReturn}{Returns}
+\mbox{\hyperlink{classSkipList_1_1const__iterator}{const\+\_\+iterator}} указывающий на первый элемент 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classSkipList_a2b1e4f68acfc87ac70825cfd08ae2bc2}\label{classSkipList_a2b1e4f68acfc87ac70825cfd08ae2bc2}} 
+\index{SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}!cbegin@{cbegin}}
+\index{cbegin@{cbegin}!SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}}
+\doxysubsubsection{\texorpdfstring{cbegin()}{cbegin()}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+\mbox{\hyperlink{classSkipList_1_1const__iterator}{const\+\_\+iterator}} \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::cbegin (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Возвращает const итератор на первый элемент 
+
+\begin{DoxyReturn}{Returns}
+\mbox{\hyperlink{classSkipList_1_1const__iterator}{const\+\_\+iterator}} указывающий на первый элемент 
+\end{DoxyReturn}
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+\mbox{\Hypertarget{classSkipList_a162b22a8211e33aefdf794b9dd47236f}\label{classSkipList_a162b22a8211e33aefdf794b9dd47236f}} 
+\index{SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}!cend@{cend}}
+\index{cend@{cend}!SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}}
+\doxysubsubsection{\texorpdfstring{cend()}{cend()}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+\mbox{\hyperlink{classSkipList_1_1const__iterator}{const\+\_\+iterator}} \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::cend (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Возвращает const итератор на элемент после последнего 
+
+\begin{DoxyReturn}{Returns}
+\mbox{\hyperlink{classSkipList_1_1const__iterator}{const\+\_\+iterator}} указывающий на \mbox{\hyperlink{classSkipList_affb364a981e9acc92eedbe947a74faf5}{end()}} 
+\end{DoxyReturn}
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+\mbox{\Hypertarget{classSkipList_a26fc3e323541955c205b06fb6ecf75da}\label{classSkipList_a26fc3e323541955c205b06fb6ecf75da}} 
+\index{SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}!clear@{clear}}
+\index{clear@{clear}!SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}}
+\doxysubsubsection{\texorpdfstring{clear()}{clear()}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+void \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::clear (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Очищает контейнер, удаляя все элементы 
+
+\begin{DoxyNote}{Note}
+Сложность\+: O(n) 
+\end{DoxyNote}
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+\mbox{\Hypertarget{classSkipList_a1c0d6870ecd8bf1d831695c6cac5429e}\label{classSkipList_a1c0d6870ecd8bf1d831695c6cac5429e}} 
+\index{SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}!contains@{contains}}
+\index{contains@{contains}!SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}}
+\doxysubsubsection{\texorpdfstring{contains()}{contains()}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+bool \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::contains (\begin{DoxyParamCaption}\item[{const Key\+Type \&}]{key }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Проверяет наличие ключа в контейнере 
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & Ключ для проверки \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true если ключ найден, false иначе
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Сложность\+: O(log n) в среднем 
+\end{DoxyNote}
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+\mbox{\Hypertarget{classSkipList_a9be2b29a63a6d471129354640d24ebc5}\label{classSkipList_a9be2b29a63a6d471129354640d24ebc5}} 
+\index{SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}!empty@{empty}}
+\index{empty@{empty}!SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}}
+\doxysubsubsection{\texorpdfstring{empty()}{empty()}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+bool \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::empty (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Проверяет, пуст ли контейнер 
+
+\begin{DoxyReturn}{Returns}
+true если контейнер пуст, false иначе
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Сложность\+: O(1) 
+\end{DoxyNote}
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+\mbox{\Hypertarget{classSkipList_affb364a981e9acc92eedbe947a74faf5}\label{classSkipList_affb364a981e9acc92eedbe947a74faf5}} 
+\index{SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}!end@{end}}
+\index{end@{end}!SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}}
+\doxysubsubsection{\texorpdfstring{end()}{end()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+\mbox{\hyperlink{classSkipList_1_1iterator}{iterator}} \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::end (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Возвращает итератор на элемент после последнего 
+
+\begin{DoxyReturn}{Returns}
+iterator указывающий на \mbox{\hyperlink{classSkipList_affb364a981e9acc92eedbe947a74faf5}{end()}} 
+\end{DoxyReturn}
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+\mbox{\Hypertarget{classSkipList_a278cfd208aa926e956130a489cf2357b}\label{classSkipList_a278cfd208aa926e956130a489cf2357b}} 
+\index{SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}!end@{end}}
+\index{end@{end}!SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}}
+\doxysubsubsection{\texorpdfstring{end()}{end()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+\mbox{\hyperlink{classSkipList_1_1const__iterator}{const\+\_\+iterator}} \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::end (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Возвращает const итератор на элемент после последнего 
+
+\begin{DoxyReturn}{Returns}
+\mbox{\hyperlink{classSkipList_1_1const__iterator}{const\+\_\+iterator}} указывающий на \mbox{\hyperlink{classSkipList_affb364a981e9acc92eedbe947a74faf5}{end()}} 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classSkipList_abac1f36b5989279ae088bc33d890935a}\label{classSkipList_abac1f36b5989279ae088bc33d890935a}} 
+\index{SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}!erase@{erase}}
+\index{erase@{erase}!SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}}
+\doxysubsubsection{\texorpdfstring{erase()}{erase()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+void \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::erase (\begin{DoxyParamCaption}\item[{const Key\+Type \&}]{key }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Удаляет элемент по ключу 
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & Ключ элемента для удаления\\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em \mbox{\hyperlink{classKeyNotFoundException}{Key\+Not\+Found\+Exception}}} & если ключ не найден \\
+\hline
+{\em \mbox{\hyperlink{classEmptyListException}{Empty\+List\+Exception}}} & если контейнер пуст\\
+\hline
+\end{DoxyExceptions}
+\begin{DoxyNote}{Note}
+Сложность\+: O(log n) в среднем 
+\end{DoxyNote}
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+\mbox{\Hypertarget{classSkipList_a19643998cbc0d7df22a04a525f19fa7f}\label{classSkipList_a19643998cbc0d7df22a04a525f19fa7f}} 
+\index{SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}!erase@{erase}}
+\index{erase@{erase}!SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}}
+\doxysubsubsection{\texorpdfstring{erase()}{erase()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+\mbox{\hyperlink{classSkipList_1_1iterator}{iterator}} \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::erase (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classSkipList_1_1iterator}{iterator}}}]{pos }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Удаляет элемент по итератору 
+
+
+\begin{DoxyParams}{Parameters}
+{\em pos} & Итератор указывающий на элемент для удаления \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+iterator указывающий на элемент после удаленного
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Если pos == \mbox{\hyperlink{classSkipList_affb364a981e9acc92eedbe947a74faf5}{end()}}, возвращает \mbox{\hyperlink{classSkipList_affb364a981e9acc92eedbe947a74faf5}{end()}} 
+
+Сложность\+: O(log n) в среднем 
+\end{DoxyNote}
+\mbox{\Hypertarget{classSkipList_a290f093e3e120cfb0dc9281091aedfaf}\label{classSkipList_a290f093e3e120cfb0dc9281091aedfaf}} 
+\index{SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}!find@{find}}
+\index{find@{find}!SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}}
+\doxysubsubsection{\texorpdfstring{find()}{find()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+\mbox{\hyperlink{classSkipList_1_1iterator}{iterator}} \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::find (\begin{DoxyParamCaption}\item[{const Key\+Type \&}]{key }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Находит элемент по ключу 
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & Ключ для поиска \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+iterator указывающий на найденный элемент, или \mbox{\hyperlink{classSkipList_affb364a981e9acc92eedbe947a74faf5}{end()}} если не найден
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Сложность\+: O(log n) в среднем 
+\end{DoxyNote}
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+\mbox{\Hypertarget{classSkipList_abb5ea25f09c0e693a0977bbcdd052d38}\label{classSkipList_abb5ea25f09c0e693a0977bbcdd052d38}} 
+\index{SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}!find@{find}}
+\index{find@{find}!SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}}
+\doxysubsubsection{\texorpdfstring{find()}{find()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+\mbox{\hyperlink{classSkipList_1_1const__iterator}{const\+\_\+iterator}} \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::find (\begin{DoxyParamCaption}\item[{const Key\+Type \&}]{key }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Находит элемент по ключу (const версия) 
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & Ключ для поиска \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+\mbox{\hyperlink{classSkipList_1_1const__iterator}{const\+\_\+iterator}} указывающий на найденный элемент, или \mbox{\hyperlink{classSkipList_affb364a981e9acc92eedbe947a74faf5}{end()}} если не найден
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Сложность\+: O(log n) в среднем 
+\end{DoxyNote}
+\mbox{\Hypertarget{classSkipList_a1f73ab0d1d2088eba37eb32ccf7a86de}\label{classSkipList_a1f73ab0d1d2088eba37eb32ccf7a86de}} 
+\index{SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}!insert@{insert}}
+\index{insert@{insert}!SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}}
+\doxysubsubsection{\texorpdfstring{insert()}{insert()}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+std\+::pair$<$\mbox{\hyperlink{classSkipList_1_1iterator}{iterator}}, bool$>$ \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::insert (\begin{DoxyParamCaption}\item[{const Key\+Type \&}]{key,  }\item[{const Value\+Type \&}]{value }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+\mbox{\Hypertarget{classSkipList_a835cf2f0da6735857daae666b4429309}\label{classSkipList_a835cf2f0da6735857daae666b4429309}} 
+\index{SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+\mbox{\hyperlink{classSkipList}{Skip\+List}}\& \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::operator= (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$ \&}]{other }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Оператор присваивания 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & Контейнер для копирования \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Ссылка на текущий контейнер
+\end{DoxyReturn}
+Копирует содержимое другого контейнера в текущий. \begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+\mbox{\Hypertarget{classSkipList_a807fbd30261ca3e3ed2d08b5869ecfc5}\label{classSkipList_a807fbd30261ca3e3ed2d08b5869ecfc5}} 
+\index{SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}!operator\mbox{[}\mbox{]}@{operator[]}}
+\index{operator\mbox{[}\mbox{]}@{operator[]}!SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}}
+\doxysubsubsection{\texorpdfstring{operator[]()}{operator[]()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+Value\+Type\& \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::operator\mbox{[}$\,$\mbox{]} (\begin{DoxyParamCaption}\item[{const Key\+Type \&}]{key }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Оператор доступа по ключу 
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & Ключ элемента \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Ссылка на значение элемента
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em \mbox{\hyperlink{classKeyNotFoundException}{Key\+Not\+Found\+Exception}}} & если ключ не найден \\
+\hline
+{\em \mbox{\hyperlink{classEmptyListException}{Empty\+List\+Exception}}} & если контейнер пуст\\
+\hline
+\end{DoxyExceptions}
+\begin{DoxyNote}{Note}
+Сложность\+: O(log n) в среднем 
+\end{DoxyNote}
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+\mbox{\Hypertarget{classSkipList_ad76541a88314f83880da3345d78cbf32}\label{classSkipList_ad76541a88314f83880da3345d78cbf32}} 
+\index{SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}!operator\mbox{[}\mbox{]}@{operator[]}}
+\index{operator\mbox{[}\mbox{]}@{operator[]}!SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}}
+\doxysubsubsection{\texorpdfstring{operator[]()}{operator[]()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+const Value\+Type\& \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::operator\mbox{[}$\,$\mbox{]} (\begin{DoxyParamCaption}\item[{const Key\+Type \&}]{key }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Оператор доступа по ключу (const версия) 
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & Ключ элемента \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Константная ссылка на значение элемента
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em \mbox{\hyperlink{classKeyNotFoundException}{Key\+Not\+Found\+Exception}}} & если ключ не найден \\
+\hline
+{\em \mbox{\hyperlink{classEmptyListException}{Empty\+List\+Exception}}} & если контейнер пуст \\
+\hline
+\end{DoxyExceptions}
+\mbox{\Hypertarget{classSkipList_a6843622e88acde23255bdac77a97ee7e}\label{classSkipList_a6843622e88acde23255bdac77a97ee7e}} 
+\index{SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}!size@{size}}
+\index{size@{size}!SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}}
+\doxysubsubsection{\texorpdfstring{size()}{size()}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+size\+\_\+t \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::size (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Возвращает количество элементов в контейнере 
+
+\begin{DoxyReturn}{Returns}
+Количество элементов
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Сложность\+: O(1) 
+\end{DoxyNote}
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+\mbox{\Hypertarget{classSkipList_ac0c5abbc47ae78454cde9b17feaeca61}\label{classSkipList_ac0c5abbc47ae78454cde9b17feaeca61}} 
+\index{SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}!swap@{swap}}
+\index{swap@{swap}!SkipList$<$ KeyType, ValueType $>$@{SkipList$<$ KeyType, ValueType $>$}}
+\doxysubsubsection{\texorpdfstring{swap()}{swap()}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+void \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::swap (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$ \&}]{other }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Обменивает содержимое двух контейнеров 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & Контейнер для обмена\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+Операция выполняется за O(1) 
+
+Итераторы остаются валидными после обмена 
+\end{DoxyNote}
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{SkipList_8h}{Skip\+List.\+h}}\end{DoxyCompactItemize}

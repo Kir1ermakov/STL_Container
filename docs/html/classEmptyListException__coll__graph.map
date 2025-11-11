@@ -1,0 +1,6 @@
+<map id="EmptyListException" name="EmptyListException">
+<area shape="rect" id="node1" title="Исключение, выбрасываемое при операциях с пустым контейнером" alt="" coords="5,229,156,256"/>
+<area shape="rect" id="node2" href="$classSkipListException.html" title="Базовое исключение для всех исключений SkipList." alt="" coords="12,155,149,181"/>
+<area shape="rect" id="node3" title=" " alt="" coords="11,80,150,107"/>
+<area shape="rect" id="node4" title=" " alt="" coords="23,5,138,32"/>
+</map>

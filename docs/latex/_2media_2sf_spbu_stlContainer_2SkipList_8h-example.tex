@@ -1,0 +1,755 @@
+\hypertarget{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{}\doxysection{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}
+STL-\/совместимый контейнер Skip List
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Key\+Type} & Тип ключа (должен поддерживать операторы сравнения) \\
+\hline
+{\em Value\+Type} & Тип значения\\
+\hline
+\end{DoxyTemplParams}
+@requires Key\+Type должен удовлетворять концепту std\+::totally\+\_\+ordered
+
+Skip List -\/ это вероятностная структура данных, которая позволяет эффективно выполнять операции поиска, вставки и удаления за O(log n) в среднем случае. Контейнер поддерживает полную систему итераторов STL и совместим со стандартными алгоритмами.
+
+\begin{DoxyNote}{Note}
+Все операции с итераторами соответствуют стандартам C++20 
+
+Контейнер поддерживает range-\/based for loops 
+
+Итераторы инвалидируются при изменении контейнера
+\end{DoxyNote}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\mbox{\hyperlink{classSkipList}{SkipList<int, std::string>}} sl;}
+\DoxyCodeLine{sl.\mbox{\hyperlink{classSkipList_a1f73ab0d1d2088eba37eb32ccf7a86de}{insert}}(1, \textcolor{stringliteral}{"{}one"{}});}
+\DoxyCodeLine{sl.\mbox{\hyperlink{classSkipList_a1f73ab0d1d2088eba37eb32ccf7a86de}{insert}}(2, \textcolor{stringliteral}{"{}two"{}});}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{comment}{// Итерация}}
+\DoxyCodeLine{\textcolor{keywordflow}{for} (\textcolor{keyword}{const} \textcolor{keyword}{auto}\& [key, value] : sl) \{}
+\DoxyCodeLine{    std::cout << key << \textcolor{stringliteral}{"{}: "{}} << value << std::endl;}
+\DoxyCodeLine{\}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{comment}{// Поиск}}
+\DoxyCodeLine{\textcolor{keyword}{auto} it = sl.find(1);}
+\DoxyCodeLine{\textcolor{keywordflow}{if} (it != sl.end()) \{}
+\DoxyCodeLine{    std::cout << \textcolor{stringliteral}{"{}Found: "{}} << it.value() << std::endl;}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyCodeInclude}{0}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{preprocessor}{\#ifndef SKIPLIST\_H}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define SKIPLIST\_H}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include <vector>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include <stdexcept>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include <random>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include <iterator>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include <concepts>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include <cstddef>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include <algorithm>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include <type\_traits>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keyword}{class }\mbox{\hyperlink{classSkipListException}{SkipListException}} : \textcolor{keyword}{public} std::runtime\_error \{}
+\DoxyCodeLine{\textcolor{keyword}{public}:}
+\DoxyCodeLine{    \textcolor{keyword}{explicit} \mbox{\hyperlink{classSkipListException_af3f611a4afb5381844d697caece4e268}{SkipListException}}(\textcolor{keyword}{const} std::string\& message) }
+\DoxyCodeLine{        : std::runtime\_error(message) \{\}}
+\DoxyCodeLine{\};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keyword}{class }\mbox{\hyperlink{classDuplicateKeyException}{DuplicateKeyException}} : \textcolor{keyword}{public} \mbox{\hyperlink{classSkipListException}{SkipListException}} \{}
+\DoxyCodeLine{\textcolor{keyword}{public}:}
+\DoxyCodeLine{    \textcolor{keyword}{explicit} \mbox{\hyperlink{classDuplicateKeyException_a52f6696578d4f6b6886e2684408c2a52}{DuplicateKeyException}}(\textcolor{keyword}{const} std::string\& message = \textcolor{stringliteral}{"{}Not unique key!"{}})}
+\DoxyCodeLine{        : \mbox{\hyperlink{classSkipListException}{SkipListException}}(message) \{\}}
+\DoxyCodeLine{\};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keyword}{class }\mbox{\hyperlink{classKeyNotFoundException}{KeyNotFoundException}} : \textcolor{keyword}{public} \mbox{\hyperlink{classSkipListException}{SkipListException}} \{}
+\DoxyCodeLine{\textcolor{keyword}{public}:}
+\DoxyCodeLine{    \textcolor{keyword}{explicit} \mbox{\hyperlink{classKeyNotFoundException_a1ed82218977b3b611efaa5db82e88143}{KeyNotFoundException}}(\textcolor{keyword}{const} std::string\& message = \textcolor{stringliteral}{"{}No pair for this key!"{}})}
+\DoxyCodeLine{        : \mbox{\hyperlink{classSkipListException}{SkipListException}}(message) \{\}}
+\DoxyCodeLine{\};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keyword}{class }\mbox{\hyperlink{classEmptyListException}{EmptyListException}} : \textcolor{keyword}{public} \mbox{\hyperlink{classSkipListException}{SkipListException}} \{}
+\DoxyCodeLine{\textcolor{keyword}{public}:}
+\DoxyCodeLine{    \textcolor{keyword}{explicit} \mbox{\hyperlink{classEmptyListException_ac455e4c855d588d772980deb62b7eecc}{EmptyListException}}(\textcolor{keyword}{const} std::string\& message = \textcolor{stringliteral}{"{}List is empty!"{}})}
+\DoxyCodeLine{        : \mbox{\hyperlink{classSkipListException}{SkipListException}}(message) \{\}}
+\DoxyCodeLine{\};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keyword}{class }\mbox{\hyperlink{classInvalidIteratorException}{InvalidIteratorException}} : \textcolor{keyword}{public} \mbox{\hyperlink{classSkipListException}{SkipListException}} \{}
+\DoxyCodeLine{\textcolor{keyword}{public}:}
+\DoxyCodeLine{    \textcolor{keyword}{explicit} \mbox{\hyperlink{classInvalidIteratorException_a0b4f1c2ac12e2286d43ea0092423cc3f}{InvalidIteratorException}}(\textcolor{keyword}{const} std::string\& message = \textcolor{stringliteral}{"{}Invalid iterator!"{}})}
+\DoxyCodeLine{        : \mbox{\hyperlink{classSkipListException}{SkipListException}}(message) \{\}}
+\DoxyCodeLine{\};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keyword}{template} <\textcolor{keyword}{typename} KeyType, \textcolor{keyword}{typename} ValueType>}
+\DoxyCodeLine{requires std::totally\_ordered<KeyType>}
+\DoxyCodeLine{\textcolor{keyword}{class }\mbox{\hyperlink{classSkipList}{SkipList}} \{}
+\DoxyCodeLine{\textcolor{keyword}{private}:}
+\DoxyCodeLine{    \textcolor{comment}{// Внутренняя структура узла}}
+\DoxyCodeLine{    \textcolor{keyword}{struct }Node \{}
+\DoxyCodeLine{        KeyType key;}
+\DoxyCodeLine{        ValueType value;}
+\DoxyCodeLine{        Node* prev;}
+\DoxyCodeLine{        std::vector<Node*> next;}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        Node(\textcolor{keyword}{const} KeyType\& k, \textcolor{keyword}{const} ValueType\& v, Node* p, \textcolor{keywordtype}{size\_t} level)}
+\DoxyCodeLine{            : key(k), value(v), prev(p), next(level + 1, nullptr) \{\}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \textcolor{keyword}{explicit} Node(\textcolor{keywordtype}{size\_t} level) }
+\DoxyCodeLine{            : prev(nullptr), next(level + 1, nullptr) \{\}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \string~Node() \{}
+\DoxyCodeLine{            \textcolor{comment}{// Связи обновляются в erase перед удалением}}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        Node* previousOnLevel(\textcolor{keywordtype}{size\_t} level)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{            \textcolor{keywordflow}{if} (!\textcolor{keyword}{this}) \textcolor{keywordflow}{return} \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{            Node* current = prev;}
+\DoxyCodeLine{            \textcolor{keywordflow}{while} (current \&\& current-\/>next.size() < level + 1) \{}
+\DoxyCodeLine{                current = current-\/>prev;}
+\DoxyCodeLine{            \}}
+\DoxyCodeLine{            \textcolor{keywordflow}{return} current;}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        Node* nextOnLevel(\textcolor{keywordtype}{size\_t} level)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{            \textcolor{keywordflow}{if} (!\textcolor{keyword}{this} || level == 0) \textcolor{keywordflow}{return} \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{            \textcolor{keywordflow}{if} (next.size() < level) \textcolor{keywordflow}{return} \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{            Node* current = next[level -\/ 1];}
+\DoxyCodeLine{            \textcolor{keywordflow}{while} (current \&\& current-\/>next.size() < level + 1) \{}
+\DoxyCodeLine{                \textcolor{keywordflow}{if} (current-\/>next.size() < level) \textcolor{keywordflow}{break};}
+\DoxyCodeLine{                current = current-\/>next[level -\/ 1];}
+\DoxyCodeLine{            \}}
+\DoxyCodeLine{            \textcolor{keywordflow}{return} current;}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{    \};}
+\DoxyCodeLine{    }
+\DoxyCodeLine{    \textcolor{keywordtype}{size\_t} maxLevel;}
+\DoxyCodeLine{    \textcolor{keywordtype}{double} skipProbability;}
+\DoxyCodeLine{    Node head;}
+\DoxyCodeLine{    \textcolor{keywordtype}{size\_t} elementCount;}
+\DoxyCodeLine{    \textcolor{keyword}{mutable} std::mt19937 rng;}
+\DoxyCodeLine{    }
+\DoxyCodeLine{    \textcolor{comment}{// Найти узлы для обновления при вставке/удалении}}
+\DoxyCodeLine{    \textcolor{keywordtype}{void} findUpdateNodes(\textcolor{keyword}{const} KeyType\& key, std::vector<Node*>\& update)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{        update.resize(maxLevel + 1);}
+\DoxyCodeLine{        Node* current = \textcolor{keyword}{const\_cast<}Node*\textcolor{keyword}{>}(\&head);}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \textcolor{keywordflow}{for} (\textcolor{keywordtype}{int} level = \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}(maxLevel); level >= 0; -\/-\/level) \{}
+\DoxyCodeLine{            \textcolor{keywordflow}{while} (current-\/>next[level] \&\& current-\/>next[level]-\/>key < key) \{}
+\DoxyCodeLine{                current = current-\/>next[level];}
+\DoxyCodeLine{            \}}
+\DoxyCodeLine{            update[level] = current;}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{    \}}
+\DoxyCodeLine{    }
+\DoxyCodeLine{    \textcolor{comment}{// Найти узел, перед которым нужно вставить новый элемент}}
+\DoxyCodeLine{    Node* findInsertPosition(\textcolor{keyword}{const} KeyType\& key)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{        Node* current = \textcolor{keyword}{const\_cast<}Node*\textcolor{keyword}{>}(\&head);}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \textcolor{keywordflow}{for} (\textcolor{keywordtype}{int} level = \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}(maxLevel); level >= 0; -\/-\/level) \{}
+\DoxyCodeLine{            \textcolor{keywordflow}{while} (current-\/>next[level] \&\& current-\/>next[level]-\/>key < key) \{}
+\DoxyCodeLine{                current = current-\/>next[level];}
+\DoxyCodeLine{            \}}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        \textcolor{keywordflow}{return} current;}
+\DoxyCodeLine{    \}}
+\DoxyCodeLine{    }
+\DoxyCodeLine{    \textcolor{comment}{// Найти узел по ключу}}
+\DoxyCodeLine{    Node* findNode(\textcolor{keyword}{const} KeyType\& key)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{        Node* prev = findInsertPosition(key);}
+\DoxyCodeLine{        Node* current = prev-\/>next[0];}
+\DoxyCodeLine{        \textcolor{keywordflow}{if} (current \&\& current-\/>key == key) \{}
+\DoxyCodeLine{            \textcolor{keywordflow}{return} current;}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        \textcolor{keywordflow}{return} \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{    \}}
+\DoxyCodeLine{    }
+\DoxyCodeLine{    \textcolor{comment}{// Генерация случайного уровня для нового узла}}
+\DoxyCodeLine{    \textcolor{keywordtype}{size\_t} generateLevel() \{}
+\DoxyCodeLine{        \textcolor{keywordtype}{size\_t} level = 0;}
+\DoxyCodeLine{        std::uniform\_real\_distribution<double> dist(0.0, 1.0);}
+\DoxyCodeLine{        \textcolor{keywordflow}{while} (dist(rng) < skipProbability \&\& level < maxLevel) \{}
+\DoxyCodeLine{            ++level;}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        \textcolor{keywordflow}{return} level;}
+\DoxyCodeLine{    \}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keyword}{public}:}
+\DoxyCodeLine{    \textcolor{keyword}{class }iterator \{}
+\DoxyCodeLine{    \textcolor{keyword}{private}:}
+\DoxyCodeLine{        \mbox{\hyperlink{classSkipList}{SkipList}}* container;}
+\DoxyCodeLine{        Node* node;}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \textcolor{keyword}{friend} \textcolor{keyword}{class }\mbox{\hyperlink{classSkipList}{SkipList}};}
+\DoxyCodeLine{        }
+\DoxyCodeLine{    \textcolor{keyword}{public}:}
+\DoxyCodeLine{        \textcolor{comment}{// Iterator traits для совместимости со STL}}
+\DoxyCodeLine{        \textcolor{keyword}{using} \mbox{\hyperlink{classSkipList_1_1iterator_aaee583a7a3dce6a0984d084e9884d5cf}{iterator\_category}} = std::bidirectional\_iterator\_tag;}
+\DoxyCodeLine{        \textcolor{keyword}{using} \mbox{\hyperlink{classSkipList_1_1iterator_a0ba10d27efacfd35e1c61f9e2c72e5d8}{value\_type}} = std::pair<const KeyType, ValueType>;}
+\DoxyCodeLine{        \textcolor{keyword}{using} \mbox{\hyperlink{classSkipList_1_1iterator_adb028f688370bdc656371b07c661dc42}{difference\_type}} = std::ptrdiff\_t;}
+\DoxyCodeLine{        \textcolor{keyword}{using} \mbox{\hyperlink{classSkipList_1_1iterator_aae9a122339ec32b6d01c7f0f8aa0c807}{pointer}} = \mbox{\hyperlink{classSkipList_1_1iterator_a0ba10d27efacfd35e1c61f9e2c72e5d8}{value\_type}}*;}
+\DoxyCodeLine{        \textcolor{keyword}{using} \mbox{\hyperlink{classSkipList_1_1iterator_ad67a9c8f9588fec690ba6a7901f75ce3}{reference}} = \mbox{\hyperlink{classSkipList_1_1iterator_a0ba10d27efacfd35e1c61f9e2c72e5d8}{value\_type}}\&;}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \mbox{\hyperlink{classSkipList_1_1iterator_ae827ff0c2d8a163516c2fd1344b63943}{iterator}}() : container(nullptr), node(nullptr) \{\}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \mbox{\hyperlink{classSkipList_1_1iterator_ae827ff0c2d8a163516c2fd1344b63943}{iterator}}(\mbox{\hyperlink{classSkipList}{SkipList}}* cont, Node* n) : container(cont), node(n) \{\}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \mbox{\hyperlink{classSkipList_1_1iterator_ae827ff0c2d8a163516c2fd1344b63943}{iterator}}(\textcolor{keyword}{const} \mbox{\hyperlink{classSkipList_1_1iterator_ae827ff0c2d8a163516c2fd1344b63943}{iterator}}\& other) }
+\DoxyCodeLine{            : container(other.container), node(other.node) \{\}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \mbox{\hyperlink{classSkipList_1_1iterator_ae827ff0c2d8a163516c2fd1344b63943}{iterator}}\& \mbox{\hyperlink{classSkipList_1_1iterator_a9a47594ee9aa8bc937dda3e9da7c1a8f}{operator=}}(\textcolor{keyword}{const} \mbox{\hyperlink{classSkipList_1_1iterator_ae827ff0c2d8a163516c2fd1344b63943}{iterator}}\& other) \{}
+\DoxyCodeLine{            \textcolor{keywordflow}{if} (\textcolor{keyword}{this} != \&other) \{}
+\DoxyCodeLine{                container = other.container;}
+\DoxyCodeLine{                node = other.node;}
+\DoxyCodeLine{            \}}
+\DoxyCodeLine{            \textcolor{keywordflow}{return} *\textcolor{keyword}{this};}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \textcolor{comment}{// Операторы разыменования}}
+\DoxyCodeLine{        \mbox{\hyperlink{classSkipList_1_1iterator_a0ba10d27efacfd35e1c61f9e2c72e5d8}{value\_type}} \mbox{\hyperlink{classSkipList_1_1iterator_a9f38b81da5cd60c7a75f7057eb8b2d60}{operator*}}()\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{            \textcolor{keywordflow}{if} (!node || !container) \{}
+\DoxyCodeLine{                \textcolor{keywordflow}{throw} \mbox{\hyperlink{classInvalidIteratorException}{InvalidIteratorException}}(\textcolor{stringliteral}{"{}Dereferencing invalid iterator!"{}});}
+\DoxyCodeLine{            \}}
+\DoxyCodeLine{            \textcolor{keywordflow}{return} std::make\_pair(std::cref(node-\/>key), std::ref(node-\/>value));}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \mbox{\hyperlink{classSkipList_1_1iterator_a0ba10d27efacfd35e1c61f9e2c72e5d8}{value\_type}}* \mbox{\hyperlink{classSkipList_1_1iterator_a286fb23589bdcc08b18c35a07d1ebd13}{operator-\/>}}()\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{            \textcolor{keywordflow}{if} (!node || !container) \{}
+\DoxyCodeLine{                \textcolor{keywordflow}{throw} \mbox{\hyperlink{classInvalidIteratorException}{InvalidIteratorException}}(\textcolor{stringliteral}{"{}Accessing invalid iterator!"{}});}
+\DoxyCodeLine{            \}}
+\DoxyCodeLine{            \textcolor{comment}{// Возвращаем временный объект, так как value\_type не может быть указателем}}
+\DoxyCodeLine{            \textcolor{keyword}{static} thread\_local \mbox{\hyperlink{classSkipList_1_1iterator_a0ba10d27efacfd35e1c61f9e2c72e5d8}{value\_type}} temp;}
+\DoxyCodeLine{            temp = std::make\_pair(std::cref(node-\/>key), std::ref(node-\/>value));}
+\DoxyCodeLine{            \textcolor{keywordflow}{return} \&temp;}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \textcolor{comment}{// Префиксные операторы}}
+\DoxyCodeLine{        \mbox{\hyperlink{classSkipList_1_1iterator_ae827ff0c2d8a163516c2fd1344b63943}{iterator}}\& \mbox{\hyperlink{classSkipList_1_1iterator_ad835520854abd3b65663156e8eeb9507}{operator++}}() \{}
+\DoxyCodeLine{            \textcolor{keywordflow}{if} (node) \{}
+\DoxyCodeLine{                node = node-\/>next[0];}
+\DoxyCodeLine{            \}}
+\DoxyCodeLine{            \textcolor{keywordflow}{return} *\textcolor{keyword}{this};}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \mbox{\hyperlink{classSkipList_1_1iterator_ae827ff0c2d8a163516c2fd1344b63943}{iterator}}\& \mbox{\hyperlink{classSkipList_1_1iterator_af310b566446c68dddfa2864007e155fd}{operator-\/-\/}}() \{}
+\DoxyCodeLine{            \textcolor{keywordflow}{if} (!container) \{}
+\DoxyCodeLine{                \textcolor{keywordflow}{return} *\textcolor{keyword}{this};}
+\DoxyCodeLine{            \}}
+\DoxyCodeLine{            \textcolor{keywordflow}{if} (!node) \{}
+\DoxyCodeLine{                \textcolor{comment}{// Если мы в end(), находим последний элемент}}
+\DoxyCodeLine{                Node* last = container-\/>head.next[0];}
+\DoxyCodeLine{                \textcolor{keywordflow}{if} (last) \{}
+\DoxyCodeLine{                    \textcolor{keywordflow}{while} (last-\/>next[0]) \{}
+\DoxyCodeLine{                        last = last-\/>next[0];}
+\DoxyCodeLine{                    \}}
+\DoxyCodeLine{                    node = last;}
+\DoxyCodeLine{                \}}
+\DoxyCodeLine{            \} \textcolor{keywordflow}{else} \textcolor{keywordflow}{if} (node == container-\/>head.next[0]) \{}
+\DoxyCodeLine{                \textcolor{comment}{// Если мы в begin(), переходим в end()}}
+\DoxyCodeLine{                node = \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{            \} \textcolor{keywordflow}{else} \{}
+\DoxyCodeLine{                node = node-\/>prev;}
+\DoxyCodeLine{            \}}
+\DoxyCodeLine{            \textcolor{keywordflow}{return} *\textcolor{keyword}{this};}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \textcolor{comment}{// Постфиксные операторы}}
+\DoxyCodeLine{        \mbox{\hyperlink{classSkipList_1_1iterator_ae827ff0c2d8a163516c2fd1344b63943}{iterator}} \mbox{\hyperlink{classSkipList_1_1iterator_ad835520854abd3b65663156e8eeb9507}{operator++}}(\textcolor{keywordtype}{int}) \{}
+\DoxyCodeLine{            \mbox{\hyperlink{classSkipList_1_1iterator_ae827ff0c2d8a163516c2fd1344b63943}{iterator}} temp = *\textcolor{keyword}{this};}
+\DoxyCodeLine{            ++(*this);}
+\DoxyCodeLine{            \textcolor{keywordflow}{return} temp;}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \mbox{\hyperlink{classSkipList_1_1iterator_ae827ff0c2d8a163516c2fd1344b63943}{iterator}} \mbox{\hyperlink{classSkipList_1_1iterator_af310b566446c68dddfa2864007e155fd}{operator-\/-\/}}(\textcolor{keywordtype}{int}) \{}
+\DoxyCodeLine{            \mbox{\hyperlink{classSkipList_1_1iterator_ae827ff0c2d8a163516c2fd1344b63943}{iterator}} temp = *\textcolor{keyword}{this};}
+\DoxyCodeLine{            -\/-\/(*this);}
+\DoxyCodeLine{            \textcolor{keywordflow}{return} temp;}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \textcolor{comment}{// Операторы сравнения}}
+\DoxyCodeLine{        \textcolor{keywordtype}{bool} \mbox{\hyperlink{classSkipList_1_1iterator_a818c02a342b1169c71d81415f8c7161b}{operator==}}(\textcolor{keyword}{const} \mbox{\hyperlink{classSkipList_1_1iterator_ae827ff0c2d8a163516c2fd1344b63943}{iterator}}\& other)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{            \textcolor{keywordflow}{return} container == other.container \&\& node == other.node;}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \textcolor{keywordtype}{bool} \mbox{\hyperlink{classSkipList_1_1iterator_af1196a1995c89a9e200f25e801d91ed4}{operator!=}}(\textcolor{keyword}{const} \mbox{\hyperlink{classSkipList_1_1iterator_ae827ff0c2d8a163516c2fd1344b63943}{iterator}}\& other)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{            \textcolor{keywordflow}{return} !(*\textcolor{keyword}{this} == other);}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \textcolor{comment}{// Операторы арифметики}}
+\DoxyCodeLine{        \mbox{\hyperlink{classSkipList_1_1iterator_ae827ff0c2d8a163516c2fd1344b63943}{iterator}}\& \mbox{\hyperlink{classSkipList_1_1iterator_a551b3b876a8b0756eb183e0152457526}{operator+=}}(\mbox{\hyperlink{classSkipList_1_1iterator_adb028f688370bdc656371b07c661dc42}{difference\_type}} n) \{}
+\DoxyCodeLine{            \textcolor{keywordflow}{if} (n > 0) \{}
+\DoxyCodeLine{                \textcolor{keywordflow}{for} (\mbox{\hyperlink{classSkipList_1_1iterator_adb028f688370bdc656371b07c661dc42}{difference\_type}} i = 0; i < n \&\& node; ++i) \{}
+\DoxyCodeLine{                    node = node-\/>next[0];}
+\DoxyCodeLine{                \}}
+\DoxyCodeLine{            \} \textcolor{keywordflow}{else} \textcolor{keywordflow}{if} (n < 0) \{}
+\DoxyCodeLine{                \textcolor{keywordflow}{for} (\mbox{\hyperlink{classSkipList_1_1iterator_adb028f688370bdc656371b07c661dc42}{difference\_type}} i = 0; i > n \&\& node; -\/-\/i) \{}
+\DoxyCodeLine{                    \textcolor{keywordflow}{if} (node == container-\/>head.next[0]) \{}
+\DoxyCodeLine{                        node = \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{                        \textcolor{keywordflow}{break};}
+\DoxyCodeLine{                    \}}
+\DoxyCodeLine{                    node = node-\/>prev;}
+\DoxyCodeLine{                \}}
+\DoxyCodeLine{            \}}
+\DoxyCodeLine{            \textcolor{keywordflow}{return} *\textcolor{keyword}{this};}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \mbox{\hyperlink{classSkipList_1_1iterator_ae827ff0c2d8a163516c2fd1344b63943}{iterator}}\& \mbox{\hyperlink{classSkipList_1_1iterator_a2856179be2d2b6ebc88a12de979b2ed9}{operator-\/=}}(\mbox{\hyperlink{classSkipList_1_1iterator_adb028f688370bdc656371b07c661dc42}{difference\_type}} n) \{}
+\DoxyCodeLine{            \textcolor{keywordflow}{return} *\textcolor{keyword}{this} += (-\/n);}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \mbox{\hyperlink{classSkipList_1_1iterator_ae827ff0c2d8a163516c2fd1344b63943}{iterator}} \mbox{\hyperlink{classSkipList_1_1iterator_a23dd2925d127d1cca97cec95c407d3be}{operator+}}(\mbox{\hyperlink{classSkipList_1_1iterator_adb028f688370bdc656371b07c661dc42}{difference\_type}} n)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{            \mbox{\hyperlink{classSkipList_1_1iterator_ae827ff0c2d8a163516c2fd1344b63943}{iterator}} result = *\textcolor{keyword}{this};}
+\DoxyCodeLine{            \textcolor{keywordflow}{return} result += n;}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \mbox{\hyperlink{classSkipList_1_1iterator_ae827ff0c2d8a163516c2fd1344b63943}{iterator}} \mbox{\hyperlink{classSkipList_1_1iterator_accb6dfddaceaf73795e516046f97599e}{operator-\/}}(\mbox{\hyperlink{classSkipList_1_1iterator_adb028f688370bdc656371b07c661dc42}{difference\_type}} n)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{            \mbox{\hyperlink{classSkipList_1_1iterator_ae827ff0c2d8a163516c2fd1344b63943}{iterator}} result = *\textcolor{keyword}{this};}
+\DoxyCodeLine{            \textcolor{keywordflow}{return} result -\/= n;}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \mbox{\hyperlink{classSkipList_1_1iterator_adb028f688370bdc656371b07c661dc42}{difference\_type}} \mbox{\hyperlink{classSkipList_1_1iterator_accb6dfddaceaf73795e516046f97599e}{operator-\/}}(\textcolor{keyword}{const} \mbox{\hyperlink{classSkipList_1_1iterator_ae827ff0c2d8a163516c2fd1344b63943}{iterator}}\& other)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{            \textcolor{keywordflow}{if} (container != other.container) \{}
+\DoxyCodeLine{                \textcolor{keywordflow}{throw} \mbox{\hyperlink{classInvalidIteratorException}{InvalidIteratorException}}(\textcolor{stringliteral}{"{}Iterators from different containers!"{}});}
+\DoxyCodeLine{            \}}
+\DoxyCodeLine{            \mbox{\hyperlink{classSkipList_1_1iterator_adb028f688370bdc656371b07c661dc42}{difference\_type}} count = 0;}
+\DoxyCodeLine{            Node* current = node;}
+\DoxyCodeLine{            \textcolor{keywordflow}{while} (current \&\& current != other.node) \{}
+\DoxyCodeLine{                current = current-\/>prev;}
+\DoxyCodeLine{                ++count;}
+\DoxyCodeLine{            \}}
+\DoxyCodeLine{            \textcolor{keywordflow}{if} (current == other.node) \{}
+\DoxyCodeLine{                \textcolor{keywordflow}{return} count;}
+\DoxyCodeLine{            \}}
+\DoxyCodeLine{            current = other.node;}
+\DoxyCodeLine{            count = 0;}
+\DoxyCodeLine{            \textcolor{keywordflow}{while} (current \&\& current != node) \{}
+\DoxyCodeLine{                current = current-\/>next[0];}
+\DoxyCodeLine{                -\/-\/count;}
+\DoxyCodeLine{            \}}
+\DoxyCodeLine{            \textcolor{keywordflow}{return} count;}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \textcolor{comment}{// Оператор сравнения для упорядочения}}
+\DoxyCodeLine{        \textcolor{keywordtype}{bool} \mbox{\hyperlink{classSkipList_1_1iterator_aa426f30da1e953bcbd7c9e6b01208a07}{operator<}}(\textcolor{keyword}{const} \mbox{\hyperlink{classSkipList_1_1iterator_ae827ff0c2d8a163516c2fd1344b63943}{iterator}}\& other)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{            \textcolor{keywordflow}{if} (container != other.container) \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
+\DoxyCodeLine{            \textcolor{keywordflow}{if} (!node) \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
+\DoxyCodeLine{            \textcolor{keywordflow}{if} (!other.node) \textcolor{keywordflow}{return} \textcolor{keyword}{true};}
+\DoxyCodeLine{            \textcolor{keywordflow}{return} node-\/>key < other.node-\/>key;}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \textcolor{keywordtype}{bool} \mbox{\hyperlink{classSkipList_1_1iterator_a4ef51aa2e11200af249f4a4477e4f821}{operator>}}(\textcolor{keyword}{const} \mbox{\hyperlink{classSkipList_1_1iterator_ae827ff0c2d8a163516c2fd1344b63943}{iterator}}\& other)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{            \textcolor{keywordflow}{return} other < *\textcolor{keyword}{this};}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \textcolor{keywordtype}{bool} \mbox{\hyperlink{classSkipList_1_1iterator_a2dcb349ef89bbd74d210ddab14255745}{operator<=}}(\textcolor{keyword}{const} \mbox{\hyperlink{classSkipList_1_1iterator_ae827ff0c2d8a163516c2fd1344b63943}{iterator}}\& other)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{            \textcolor{keywordflow}{return} !(other < *\textcolor{keyword}{this});}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \textcolor{keywordtype}{bool} \mbox{\hyperlink{classSkipList_1_1iterator_a95f9845a5b4f233bd89dbb7385c0d3c8}{operator>=}}(\textcolor{keyword}{const} \mbox{\hyperlink{classSkipList_1_1iterator_ae827ff0c2d8a163516c2fd1344b63943}{iterator}}\& other)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{            \textcolor{keywordflow}{return} !(*\textcolor{keyword}{this} < other);}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \textcolor{comment}{// Явное преобразование в bool}}
+\DoxyCodeLine{        \textcolor{keyword}{explicit} \textcolor{keyword}{operator} bool()\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{            \textcolor{keywordflow}{return} node != \textcolor{keyword}{nullptr} \&\& container != \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \textcolor{comment}{// Получить ключ и значение отдельно}}
+\DoxyCodeLine{        \textcolor{keyword}{const} KeyType\& \mbox{\hyperlink{classSkipList_1_1iterator_a0c674cf56509deedd5bcfbea6ee3bad5}{key}}()\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{            \textcolor{keywordflow}{if} (!node) \{}
+\DoxyCodeLine{                \textcolor{keywordflow}{throw} \mbox{\hyperlink{classInvalidIteratorException}{InvalidIteratorException}}(\textcolor{stringliteral}{"{}Accessing key of invalid iterator!"{}});}
+\DoxyCodeLine{            \}}
+\DoxyCodeLine{            \textcolor{keywordflow}{return} node-\/>key;}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        ValueType\& \mbox{\hyperlink{classSkipList_1_1iterator_a89c06670efa269377ffb622b0d9d9bb4}{value}}() \{}
+\DoxyCodeLine{            \textcolor{keywordflow}{if} (!node) \{}
+\DoxyCodeLine{                \textcolor{keywordflow}{throw} \mbox{\hyperlink{classInvalidIteratorException}{InvalidIteratorException}}(\textcolor{stringliteral}{"{}Accessing value of invalid iterator!"{}});}
+\DoxyCodeLine{            \}}
+\DoxyCodeLine{            \textcolor{keywordflow}{return} node-\/>value;}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{    \};}
+\DoxyCodeLine{    }
+\DoxyCodeLine{    \textcolor{comment}{// Const итератор}}
+\DoxyCodeLine{    \textcolor{keyword}{class }const\_iterator \{}
+\DoxyCodeLine{    \textcolor{keyword}{private}:}
+\DoxyCodeLine{        \textcolor{keyword}{const} \mbox{\hyperlink{classSkipList}{SkipList}}* container;}
+\DoxyCodeLine{        \textcolor{keyword}{const} Node* node;}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \textcolor{keyword}{friend} \textcolor{keyword}{class }\mbox{\hyperlink{classSkipList}{SkipList}};}
+\DoxyCodeLine{        }
+\DoxyCodeLine{    \textcolor{keyword}{public}:}
+\DoxyCodeLine{        \textcolor{keyword}{using} \mbox{\hyperlink{classSkipList_1_1const__iterator_a0d02045fc3fc0c619e71e0fff764bb09}{iterator\_category}} = std::bidirectional\_iterator\_tag;}
+\DoxyCodeLine{        \textcolor{keyword}{using} \mbox{\hyperlink{classSkipList_1_1const__iterator_a2457d4a98189242da030fdf43d10d5dc}{value\_type}} = std::pair<const KeyType, const ValueType>;}
+\DoxyCodeLine{        \textcolor{keyword}{using} \mbox{\hyperlink{classSkipList_1_1const__iterator_ad4720c9187a777f5340a366a3a212a30}{difference\_type}} = std::ptrdiff\_t;}
+\DoxyCodeLine{        \textcolor{keyword}{using} \mbox{\hyperlink{classSkipList_1_1const__iterator_a99a9cc4b9221235f3891e41e1dba446c}{pointer}} = \textcolor{keyword}{const} \mbox{\hyperlink{classSkipList_1_1const__iterator_a2457d4a98189242da030fdf43d10d5dc}{value\_type}}*;}
+\DoxyCodeLine{        \textcolor{keyword}{using} \mbox{\hyperlink{classSkipList_1_1const__iterator_ab3f8b51b24522b91f5956edd8e6ba6e9}{reference}} = \textcolor{keyword}{const} \mbox{\hyperlink{classSkipList_1_1const__iterator_a2457d4a98189242da030fdf43d10d5dc}{value\_type}}\&;}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \mbox{\hyperlink{classSkipList_1_1const__iterator_aab45d0bea12760a3615cc4f5a02ab083}{const\_iterator}}() : container(nullptr), node(nullptr) \{\}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \mbox{\hyperlink{classSkipList_1_1const__iterator_aab45d0bea12760a3615cc4f5a02ab083}{const\_iterator}}(\textcolor{keyword}{const} \mbox{\hyperlink{classSkipList}{SkipList}}* cont, \textcolor{keyword}{const} Node* n) }
+\DoxyCodeLine{            : container(cont), node(n) \{\}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \mbox{\hyperlink{classSkipList_1_1const__iterator_aab45d0bea12760a3615cc4f5a02ab083}{const\_iterator}}(\textcolor{keyword}{const} \mbox{\hyperlink{classSkipList_1_1const__iterator_aab45d0bea12760a3615cc4f5a02ab083}{const\_iterator}}\& other) }
+\DoxyCodeLine{            : container(other.container), node(other.node) \{\}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \mbox{\hyperlink{classSkipList_1_1const__iterator_aab45d0bea12760a3615cc4f5a02ab083}{const\_iterator}}(\textcolor{keyword}{const} iterator\& other) }
+\DoxyCodeLine{            : container(other.container), node(other.node) \{\}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \mbox{\hyperlink{classSkipList_1_1const__iterator_aab45d0bea12760a3615cc4f5a02ab083}{const\_iterator}}\& \mbox{\hyperlink{classSkipList_1_1const__iterator_a3e954bcaafce0d2cb62f0d7a235d8204}{operator=}}(\textcolor{keyword}{const} \mbox{\hyperlink{classSkipList_1_1const__iterator_aab45d0bea12760a3615cc4f5a02ab083}{const\_iterator}}\& other) \{}
+\DoxyCodeLine{            \textcolor{keywordflow}{if} (\textcolor{keyword}{this} != \&other) \{}
+\DoxyCodeLine{                container = other.container;}
+\DoxyCodeLine{                node = other.node;}
+\DoxyCodeLine{            \}}
+\DoxyCodeLine{            \textcolor{keywordflow}{return} *\textcolor{keyword}{this};}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \textcolor{keyword}{const} \mbox{\hyperlink{classSkipList_1_1const__iterator_a2457d4a98189242da030fdf43d10d5dc}{value\_type}} \mbox{\hyperlink{classSkipList_1_1const__iterator_ad1b7d389b58047cacc7f0b4b14ddc4bd}{operator*}}()\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{            \textcolor{keywordflow}{if} (!node || !container) \{}
+\DoxyCodeLine{                \textcolor{keywordflow}{throw} \mbox{\hyperlink{classInvalidIteratorException}{InvalidIteratorException}}(\textcolor{stringliteral}{"{}Dereferencing invalid iterator!"{}});}
+\DoxyCodeLine{            \}}
+\DoxyCodeLine{            \textcolor{keywordflow}{return} std::make\_pair(std::cref(node-\/>key), std::cref(node-\/>value));}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \textcolor{keyword}{const} \mbox{\hyperlink{classSkipList_1_1const__iterator_a2457d4a98189242da030fdf43d10d5dc}{value\_type}}* \mbox{\hyperlink{classSkipList_1_1const__iterator_a634bacdc760c3f4f7350cce509784d9f}{operator-\/>}}()\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{            \textcolor{keywordflow}{if} (!node || !container) \{}
+\DoxyCodeLine{                \textcolor{keywordflow}{throw} \mbox{\hyperlink{classInvalidIteratorException}{InvalidIteratorException}}(\textcolor{stringliteral}{"{}Accessing invalid iterator!"{}});}
+\DoxyCodeLine{            \}}
+\DoxyCodeLine{            \textcolor{keyword}{static} thread\_local \mbox{\hyperlink{classSkipList_1_1const__iterator_a2457d4a98189242da030fdf43d10d5dc}{value\_type}} temp;}
+\DoxyCodeLine{            temp = std::make\_pair(std::cref(node-\/>key), std::cref(node-\/>value));}
+\DoxyCodeLine{            \textcolor{keywordflow}{return} \&temp;}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \mbox{\hyperlink{classSkipList_1_1const__iterator_aab45d0bea12760a3615cc4f5a02ab083}{const\_iterator}}\& \mbox{\hyperlink{classSkipList_1_1const__iterator_a62ee7cabd617b1026a67084c5d0e6de5}{operator++}}() \{}
+\DoxyCodeLine{            \textcolor{keywordflow}{if} (node) \{}
+\DoxyCodeLine{                node = node-\/>next[0];}
+\DoxyCodeLine{            \}}
+\DoxyCodeLine{            \textcolor{keywordflow}{return} *\textcolor{keyword}{this};}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \mbox{\hyperlink{classSkipList_1_1const__iterator_aab45d0bea12760a3615cc4f5a02ab083}{const\_iterator}}\& \mbox{\hyperlink{classSkipList_1_1const__iterator_a2d188e16d5be4a32294fb4aa59291110}{operator-\/-\/}}() \{}
+\DoxyCodeLine{            \textcolor{keywordflow}{if} (!container) \{}
+\DoxyCodeLine{                \textcolor{keywordflow}{return} *\textcolor{keyword}{this};}
+\DoxyCodeLine{            \}}
+\DoxyCodeLine{            \textcolor{keywordflow}{if} (!node) \{}
+\DoxyCodeLine{                \textcolor{comment}{// Если мы в end(), находим последний элемент}}
+\DoxyCodeLine{                \textcolor{keyword}{const} Node* last = container-\/>head.next[0];}
+\DoxyCodeLine{                \textcolor{keywordflow}{if} (last) \{}
+\DoxyCodeLine{                    \textcolor{keywordflow}{while} (last-\/>next[0]) \{}
+\DoxyCodeLine{                        last = last-\/>next[0];}
+\DoxyCodeLine{                    \}}
+\DoxyCodeLine{                    node = last;}
+\DoxyCodeLine{                \}}
+\DoxyCodeLine{            \} \textcolor{keywordflow}{else} \textcolor{keywordflow}{if} (node == container-\/>head.next[0]) \{}
+\DoxyCodeLine{                \textcolor{comment}{// Если мы в begin(), переходим в end()}}
+\DoxyCodeLine{                node = \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{            \} \textcolor{keywordflow}{else} \{}
+\DoxyCodeLine{                node = node-\/>prev;}
+\DoxyCodeLine{            \}}
+\DoxyCodeLine{            \textcolor{keywordflow}{return} *\textcolor{keyword}{this};}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \mbox{\hyperlink{classSkipList_1_1const__iterator_aab45d0bea12760a3615cc4f5a02ab083}{const\_iterator}} \mbox{\hyperlink{classSkipList_1_1const__iterator_a62ee7cabd617b1026a67084c5d0e6de5}{operator++}}(\textcolor{keywordtype}{int}) \{}
+\DoxyCodeLine{            \mbox{\hyperlink{classSkipList_1_1const__iterator_aab45d0bea12760a3615cc4f5a02ab083}{const\_iterator}} temp = *\textcolor{keyword}{this};}
+\DoxyCodeLine{            ++(*this);}
+\DoxyCodeLine{            \textcolor{keywordflow}{return} temp;}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \mbox{\hyperlink{classSkipList_1_1const__iterator_aab45d0bea12760a3615cc4f5a02ab083}{const\_iterator}} \mbox{\hyperlink{classSkipList_1_1const__iterator_a2d188e16d5be4a32294fb4aa59291110}{operator-\/-\/}}(\textcolor{keywordtype}{int}) \{}
+\DoxyCodeLine{            \mbox{\hyperlink{classSkipList_1_1const__iterator_aab45d0bea12760a3615cc4f5a02ab083}{const\_iterator}} temp = *\textcolor{keyword}{this};}
+\DoxyCodeLine{            -\/-\/(*this);}
+\DoxyCodeLine{            \textcolor{keywordflow}{return} temp;}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \textcolor{keywordtype}{bool} \mbox{\hyperlink{classSkipList_1_1const__iterator_a0a96974660476f4c2a9d89cfc8ee4077}{operator==}}(\textcolor{keyword}{const} \mbox{\hyperlink{classSkipList_1_1const__iterator_aab45d0bea12760a3615cc4f5a02ab083}{const\_iterator}}\& other)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{            \textcolor{keywordflow}{return} container == other.container \&\& node == other.node;}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \textcolor{keywordtype}{bool} \mbox{\hyperlink{classSkipList_1_1const__iterator_a88e157bd4984c00c74a177c7682b19e2}{operator!=}}(\textcolor{keyword}{const} \mbox{\hyperlink{classSkipList_1_1const__iterator_aab45d0bea12760a3615cc4f5a02ab083}{const\_iterator}}\& other)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{            \textcolor{keywordflow}{return} !(*\textcolor{keyword}{this} == other);}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \textcolor{keyword}{explicit} \textcolor{keyword}{operator} bool()\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{            \textcolor{keywordflow}{return} node != \textcolor{keyword}{nullptr} \&\& container != \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \textcolor{keyword}{const} KeyType\& \mbox{\hyperlink{classSkipList_1_1const__iterator_a140ddcb77fe7097dfabcba64bfe86c3a}{key}}()\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{            \textcolor{keywordflow}{if} (!node) \{}
+\DoxyCodeLine{                \textcolor{keywordflow}{throw} \mbox{\hyperlink{classInvalidIteratorException}{InvalidIteratorException}}(\textcolor{stringliteral}{"{}Accessing key of invalid iterator!"{}});}
+\DoxyCodeLine{            \}}
+\DoxyCodeLine{            \textcolor{keywordflow}{return} node-\/>key;}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \textcolor{keyword}{const} ValueType\& \mbox{\hyperlink{classSkipList_1_1const__iterator_a4780a0ab46d9f0b68c46800fc05bf5b4}{value}}()\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{            \textcolor{keywordflow}{if} (!node) \{}
+\DoxyCodeLine{                \textcolor{keywordflow}{throw} \mbox{\hyperlink{classInvalidIteratorException}{InvalidIteratorException}}(\textcolor{stringliteral}{"{}Accessing value of invalid iterator!"{}});}
+\DoxyCodeLine{            \}}
+\DoxyCodeLine{            \textcolor{keywordflow}{return} node-\/>value;}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{    \};}
+\DoxyCodeLine{    }
+\DoxyCodeLine{    \textcolor{keyword}{explicit} \mbox{\hyperlink{classSkipList_a1a54470aa15961bce48095569d3dc5e7}{SkipList}}(\textcolor{keywordtype}{size\_t} maxLevel = 16, \textcolor{keywordtype}{double} skipProb = 0.5)}
+\DoxyCodeLine{        : maxLevel(maxLevel), skipProbability(skipProb), }
+\DoxyCodeLine{          head(maxLevel), elementCount(0), rng(std::random\_device\{\}()) \{}
+\DoxyCodeLine{        \textcolor{keywordflow}{if} (skipProb <= 0.0 || skipProb >= 1.0) \{}
+\DoxyCodeLine{            \textcolor{keywordflow}{throw} std::invalid\_argument(\textcolor{stringliteral}{"{}Skip probability must be in (0, 1)"{}});}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{    \}}
+\DoxyCodeLine{    }
+\DoxyCodeLine{    \mbox{\hyperlink{classSkipList_aa66e47b4f5dea9595f3f8beada568906}{\string~SkipList}}() \{}
+\DoxyCodeLine{        \mbox{\hyperlink{classSkipList_a26fc3e323541955c205b06fb6ecf75da}{clear}}();}
+\DoxyCodeLine{    \}}
+\DoxyCodeLine{    }
+\DoxyCodeLine{    \mbox{\hyperlink{classSkipList_a1a54470aa15961bce48095569d3dc5e7}{SkipList}}(\textcolor{keyword}{const} \mbox{\hyperlink{classSkipList}{SkipList}}\& other)}
+\DoxyCodeLine{        : maxLevel(other.maxLevel), skipProbability(other.skipProbability),}
+\DoxyCodeLine{          head(maxLevel), elementCount(0), rng(std::random\_device\{\}()) \{}
+\DoxyCodeLine{        \textcolor{keywordflow}{for} (\textcolor{keyword}{const} \textcolor{keyword}{auto}\& pair : other) \{}
+\DoxyCodeLine{            \mbox{\hyperlink{classSkipList_a1f73ab0d1d2088eba37eb32ccf7a86de}{insert}}(pair.first, pair.second);}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{    \}}
+\DoxyCodeLine{    }
+\DoxyCodeLine{    \mbox{\hyperlink{classSkipList}{SkipList}}\& \mbox{\hyperlink{classSkipList_a835cf2f0da6735857daae666b4429309}{operator=}}(\textcolor{keyword}{const} \mbox{\hyperlink{classSkipList}{SkipList}}\& other) \{}
+\DoxyCodeLine{        \textcolor{keywordflow}{if} (\textcolor{keyword}{this} != \&other) \{}
+\DoxyCodeLine{            \mbox{\hyperlink{classSkipList_a26fc3e323541955c205b06fb6ecf75da}{clear}}();}
+\DoxyCodeLine{            maxLevel = other.maxLevel;}
+\DoxyCodeLine{            skipProbability = other.skipProbability;}
+\DoxyCodeLine{            \textcolor{keywordflow}{for} (\textcolor{keyword}{const} \textcolor{keyword}{auto}\& pair : other) \{}
+\DoxyCodeLine{                \mbox{\hyperlink{classSkipList_a1f73ab0d1d2088eba37eb32ccf7a86de}{insert}}(pair.first, pair.second);}
+\DoxyCodeLine{            \}}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        \textcolor{keywordflow}{return} *\textcolor{keyword}{this};}
+\DoxyCodeLine{    \}}
+\DoxyCodeLine{    }
+\DoxyCodeLine{    iterator \mbox{\hyperlink{classSkipList_aeeb94f9610db4e22d7837e7f405efc13}{begin}}() \{}
+\DoxyCodeLine{        \textcolor{keywordflow}{return} iterator(\textcolor{keyword}{this}, head.next[0]);}
+\DoxyCodeLine{    \}}
+\DoxyCodeLine{    }
+\DoxyCodeLine{    iterator \mbox{\hyperlink{classSkipList_affb364a981e9acc92eedbe947a74faf5}{end}}() \{}
+\DoxyCodeLine{        \textcolor{keywordflow}{return} iterator(\textcolor{keyword}{this}, \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{    \}}
+\DoxyCodeLine{    }
+\DoxyCodeLine{    const\_iterator \mbox{\hyperlink{classSkipList_aeeb94f9610db4e22d7837e7f405efc13}{begin}}()\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{        \textcolor{keywordflow}{return} const\_iterator(\textcolor{keyword}{this}, head.next[0]);}
+\DoxyCodeLine{    \}}
+\DoxyCodeLine{    }
+\DoxyCodeLine{    const\_iterator \mbox{\hyperlink{classSkipList_affb364a981e9acc92eedbe947a74faf5}{end}}()\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{        \textcolor{keywordflow}{return} const\_iterator(\textcolor{keyword}{this}, \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{    \}}
+\DoxyCodeLine{    }
+\DoxyCodeLine{    const\_iterator \mbox{\hyperlink{classSkipList_a2b1e4f68acfc87ac70825cfd08ae2bc2}{cbegin}}()\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{        \textcolor{keywordflow}{return} const\_iterator(\textcolor{keyword}{this}, head.next[0]);}
+\DoxyCodeLine{    \}}
+\DoxyCodeLine{    }
+\DoxyCodeLine{    const\_iterator \mbox{\hyperlink{classSkipList_a162b22a8211e33aefdf794b9dd47236f}{cend}}()\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{        \textcolor{keywordflow}{return} const\_iterator(\textcolor{keyword}{this}, \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{    \}}
+\DoxyCodeLine{    }
+\DoxyCodeLine{    std::pair<iterator, bool> \mbox{\hyperlink{classSkipList_a1f73ab0d1d2088eba37eb32ccf7a86de}{insert}}(\textcolor{keyword}{const} KeyType\& key, \textcolor{keyword}{const} ValueType\& value) \{}
+\DoxyCodeLine{        std::vector<Node*> update(maxLevel + 1);}
+\DoxyCodeLine{        findUpdateNodes(key, update);}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        Node* next = update[0]-\/>next[0];}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \textcolor{keywordflow}{if} (next \&\& next-\/>key == key) \{}
+\DoxyCodeLine{            \textcolor{comment}{// Ключ уже существует -\/ обновляем значение}}
+\DoxyCodeLine{            next-\/>value = value;}
+\DoxyCodeLine{            \textcolor{keywordflow}{return} std::make\_pair(iterator(\textcolor{keyword}{this}, next), \textcolor{keyword}{false});}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \textcolor{keywordtype}{size\_t} level = generateLevel();}
+\DoxyCodeLine{        Node* newNode = \textcolor{keyword}{new} Node(key, value, update[0], level);}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \textcolor{comment}{// Обновляем связи на всех уровнях}}
+\DoxyCodeLine{        \textcolor{keywordflow}{for} (\textcolor{keywordtype}{size\_t} i = 0; i <= level \&\& i <= maxLevel; ++i) \{}
+\DoxyCodeLine{            \textcolor{comment}{// Убеждаемся, что update[i] имеет достаточный уровень}}
+\DoxyCodeLine{            \textcolor{keywordflow}{while} (update[i]-\/>next.size() < i + 1) \{}
+\DoxyCodeLine{                \textcolor{comment}{// Расширяем вектор next для update[i]}}
+\DoxyCodeLine{                update[i]-\/>next.resize(i + 1, \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{            \}}
+\DoxyCodeLine{            newNode-\/>next[i] = update[i]-\/>next[i];}
+\DoxyCodeLine{            update[i]-\/>next[i] = newNode;}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \textcolor{comment}{// Обновляем prev для следующего узла}}
+\DoxyCodeLine{        \textcolor{keywordflow}{if} (newNode-\/>next[0]) \{}
+\DoxyCodeLine{            newNode-\/>next[0]-\/>prev = newNode;}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        ++elementCount;}
+\DoxyCodeLine{        \textcolor{keywordflow}{return} std::make\_pair(iterator(\textcolor{keyword}{this}, newNode), \textcolor{keyword}{true});}
+\DoxyCodeLine{    \}}
+\DoxyCodeLine{    }
+\DoxyCodeLine{    \textcolor{keywordtype}{void} \mbox{\hyperlink{classSkipList_a806dae7151fe8d34cdc157b8c7b56025}{add}}(\textcolor{keyword}{const} KeyType\& key, \textcolor{keyword}{const} ValueType\& value) \{}
+\DoxyCodeLine{        \textcolor{keyword}{auto} result = \mbox{\hyperlink{classSkipList_a1f73ab0d1d2088eba37eb32ccf7a86de}{insert}}(key, value);}
+\DoxyCodeLine{        \textcolor{keywordflow}{if} (!result.second) \{}
+\DoxyCodeLine{            \textcolor{keywordflow}{throw} \mbox{\hyperlink{classDuplicateKeyException}{DuplicateKeyException}}();}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{    \}}
+\DoxyCodeLine{    }
+\DoxyCodeLine{    \textcolor{keywordtype}{void} \mbox{\hyperlink{classSkipList_abac1f36b5989279ae088bc33d890935a}{erase}}(\textcolor{keyword}{const} KeyType\& key) \{}
+\DoxyCodeLine{        \textcolor{keywordflow}{if} (\mbox{\hyperlink{classSkipList_a9be2b29a63a6d471129354640d24ebc5}{empty}}()) \{}
+\DoxyCodeLine{            \textcolor{keywordflow}{throw} \mbox{\hyperlink{classEmptyListException}{EmptyListException}}();}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        std::vector<Node*> update(maxLevel + 1);}
+\DoxyCodeLine{        findUpdateNodes(key, update);}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        Node* node = update[0]-\/>next[0];}
+\DoxyCodeLine{        \textcolor{keywordflow}{if} (!node || node-\/>key != key) \{}
+\DoxyCodeLine{            \textcolor{keywordflow}{throw} \mbox{\hyperlink{classKeyNotFoundException}{KeyNotFoundException}}();}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \textcolor{comment}{// Обновляем связи на всех уровнях}}
+\DoxyCodeLine{        \textcolor{keywordtype}{size\_t} nodeLevel = node-\/>next.size() -\/ 1;}
+\DoxyCodeLine{        \textcolor{keywordflow}{for} (\textcolor{keywordtype}{size\_t} i = 0; i <= nodeLevel \&\& i <= maxLevel; ++i) \{}
+\DoxyCodeLine{            \textcolor{comment}{// Убеждаемся, что update[i] имеет достаточный уровень}}
+\DoxyCodeLine{            \textcolor{keywordflow}{if} (update[i]-\/>next.size() < i + 1) \{}
+\DoxyCodeLine{                update[i]-\/>next.resize(i + 1, \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{            \}}
+\DoxyCodeLine{            \textcolor{comment}{// update[i] должен указывать на node или на узел перед ним}}
+\DoxyCodeLine{            \textcolor{comment}{// Если update[i]-\/>next[i] == node, обновляем напрямую}}
+\DoxyCodeLine{            \textcolor{keywordflow}{if} (update[i]-\/>next[i] == node) \{}
+\DoxyCodeLine{                update[i]-\/>next[i] = node-\/>next[i];}
+\DoxyCodeLine{            \} \textcolor{keywordflow}{else} \{}
+\DoxyCodeLine{                \textcolor{comment}{// Ищем узел, который указывает на node на уровне i}}
+\DoxyCodeLine{                \textcolor{comment}{// Начинаем с предыдущего узла на уровне i}}
+\DoxyCodeLine{                Node* current = update[i];}
+\DoxyCodeLine{                \textcolor{comment}{// Идем вперед, пока не найдем node или не выйдем за пределы}}
+\DoxyCodeLine{                \textcolor{keywordflow}{while} (current \&\& current-\/>next.size() > i \&\& current-\/>next[i] \&\& }
+\DoxyCodeLine{                       current-\/>next[i]-\/>key <= key) \{}
+\DoxyCodeLine{                    \textcolor{keywordflow}{if} (current-\/>next[i] == node) \{}
+\DoxyCodeLine{                        current-\/>next[i] = node-\/>next[i];}
+\DoxyCodeLine{                        \textcolor{keywordflow}{break};}
+\DoxyCodeLine{                    \}}
+\DoxyCodeLine{                    current = current-\/>next[i];}
+\DoxyCodeLine{                \}}
+\DoxyCodeLine{            \}}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \textcolor{comment}{// Обновляем prev для следующего узла}}
+\DoxyCodeLine{        \textcolor{keywordflow}{if} (node-\/>next[0]) \{}
+\DoxyCodeLine{            node-\/>next[0]-\/>prev = node-\/>prev;}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \textcolor{keyword}{delete} node;}
+\DoxyCodeLine{        -\/-\/elementCount;}
+\DoxyCodeLine{    \}}
+\DoxyCodeLine{    }
+\DoxyCodeLine{    iterator \mbox{\hyperlink{classSkipList_abac1f36b5989279ae088bc33d890935a}{erase}}(iterator pos) \{}
+\DoxyCodeLine{        \textcolor{keywordflow}{if} (pos == \mbox{\hyperlink{classSkipList_affb364a981e9acc92eedbe947a74faf5}{end}}()) \{}
+\DoxyCodeLine{            \textcolor{keywordflow}{return} \mbox{\hyperlink{classSkipList_affb364a981e9acc92eedbe947a74faf5}{end}}();}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        KeyType key = pos.key();}
+\DoxyCodeLine{        iterator next = pos;}
+\DoxyCodeLine{        ++next;}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \mbox{\hyperlink{classSkipList_abac1f36b5989279ae088bc33d890935a}{erase}}(key);}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \textcolor{keywordflow}{return} next;}
+\DoxyCodeLine{    \}}
+\DoxyCodeLine{    }
+\DoxyCodeLine{    iterator \mbox{\hyperlink{classSkipList_a290f093e3e120cfb0dc9281091aedfaf}{find}}(\textcolor{keyword}{const} KeyType\& key) \{}
+\DoxyCodeLine{        Node* node = findNode(key);}
+\DoxyCodeLine{        \textcolor{keywordflow}{return} iterator(\textcolor{keyword}{this}, node);}
+\DoxyCodeLine{    \}}
+\DoxyCodeLine{    }
+\DoxyCodeLine{    const\_iterator \mbox{\hyperlink{classSkipList_a290f093e3e120cfb0dc9281091aedfaf}{find}}(\textcolor{keyword}{const} KeyType\& key)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{        \textcolor{keyword}{const} Node* node = \textcolor{keyword}{const\_cast<}\mbox{\hyperlink{classSkipList}{SkipList}}*\textcolor{keyword}{>}(\textcolor{keyword}{this})-\/>findNode(key);}
+\DoxyCodeLine{        \textcolor{keywordflow}{return} const\_iterator(\textcolor{keyword}{this}, node);}
+\DoxyCodeLine{    \}}
+\DoxyCodeLine{    }
+\DoxyCodeLine{    ValueType\& \mbox{\hyperlink{classSkipList_a807fbd30261ca3e3ed2d08b5869ecfc5}{operator[]}}(\textcolor{keyword}{const} KeyType\& key) \{}
+\DoxyCodeLine{        Node* node = findNode(key);}
+\DoxyCodeLine{        \textcolor{keywordflow}{if} (!node) \{}
+\DoxyCodeLine{            \textcolor{keywordflow}{if} (\mbox{\hyperlink{classSkipList_a9be2b29a63a6d471129354640d24ebc5}{empty}}()) \{}
+\DoxyCodeLine{                \textcolor{keywordflow}{throw} \mbox{\hyperlink{classEmptyListException}{EmptyListException}}();}
+\DoxyCodeLine{            \}}
+\DoxyCodeLine{            \textcolor{keywordflow}{throw} \mbox{\hyperlink{classKeyNotFoundException}{KeyNotFoundException}}();}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        \textcolor{keywordflow}{return} node-\/>value;}
+\DoxyCodeLine{    \}}
+\DoxyCodeLine{    }
+\DoxyCodeLine{    \textcolor{keyword}{const} ValueType\& \mbox{\hyperlink{classSkipList_a807fbd30261ca3e3ed2d08b5869ecfc5}{operator[]}}(\textcolor{keyword}{const} KeyType\& key)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{        \textcolor{keywordflow}{return} \textcolor{keyword}{const\_cast<}\mbox{\hyperlink{classSkipList}{SkipList}}*\textcolor{keyword}{>}(\textcolor{keyword}{this})-\/>\textcolor{keyword}{operator}[](key);}
+\DoxyCodeLine{    \}}
+\DoxyCodeLine{    }
+\DoxyCodeLine{    ValueType\& \mbox{\hyperlink{classSkipList_abf866c85f6394f8670a38fba55c0eb5f}{at}}(\textcolor{keyword}{const} KeyType\& key) \{}
+\DoxyCodeLine{        Node* node = findNode(key);}
+\DoxyCodeLine{        \textcolor{keywordflow}{if} (!node) \{}
+\DoxyCodeLine{            \textcolor{keywordflow}{throw} \mbox{\hyperlink{classKeyNotFoundException}{KeyNotFoundException}}();}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        \textcolor{keywordflow}{return} node-\/>value;}
+\DoxyCodeLine{    \}}
+\DoxyCodeLine{    }
+\DoxyCodeLine{    \textcolor{keyword}{const} ValueType\& \mbox{\hyperlink{classSkipList_abf866c85f6394f8670a38fba55c0eb5f}{at}}(\textcolor{keyword}{const} KeyType\& key)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{        \textcolor{keywordflow}{return} \textcolor{keyword}{const\_cast<}\mbox{\hyperlink{classSkipList}{SkipList}}*\textcolor{keyword}{>}(\textcolor{keyword}{this})-\/>\mbox{\hyperlink{classSkipList_abf866c85f6394f8670a38fba55c0eb5f}{at}}(key);}
+\DoxyCodeLine{    \}}
+\DoxyCodeLine{    }
+\DoxyCodeLine{    \textcolor{keywordtype}{bool} \mbox{\hyperlink{classSkipList_a1c0d6870ecd8bf1d831695c6cac5429e}{contains}}(\textcolor{keyword}{const} KeyType\& key)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{        \textcolor{keywordflow}{return} findNode(key) != \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{    \}}
+\DoxyCodeLine{    }
+\DoxyCodeLine{    \textcolor{keywordtype}{size\_t} \mbox{\hyperlink{classSkipList_a6843622e88acde23255bdac77a97ee7e}{size}}()\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{        \textcolor{keywordflow}{return} elementCount;}
+\DoxyCodeLine{    \}}
+\DoxyCodeLine{    }
+\DoxyCodeLine{    \textcolor{keywordtype}{bool} \mbox{\hyperlink{classSkipList_a9be2b29a63a6d471129354640d24ebc5}{empty}}()\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{        \textcolor{keywordflow}{return} elementCount == 0;}
+\DoxyCodeLine{    \}}
+\DoxyCodeLine{    }
+\DoxyCodeLine{    \textcolor{keywordtype}{void} \mbox{\hyperlink{classSkipList_a26fc3e323541955c205b06fb6ecf75da}{clear}}() \{}
+\DoxyCodeLine{        Node* current = head.next[0];}
+\DoxyCodeLine{        \textcolor{keywordflow}{while} (current) \{}
+\DoxyCodeLine{            Node* next = current-\/>next[0];}
+\DoxyCodeLine{            \textcolor{keyword}{delete} current;}
+\DoxyCodeLine{            current = next;}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \textcolor{keywordflow}{for} (\textcolor{keywordtype}{size\_t} i = 0; i <= maxLevel; ++i) \{}
+\DoxyCodeLine{            head.next[i] = \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{        \}}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        elementCount = 0;}
+\DoxyCodeLine{    \}}
+\DoxyCodeLine{    }
+\DoxyCodeLine{    \textcolor{keywordtype}{void} \mbox{\hyperlink{classSkipList_ac0c5abbc47ae78454cde9b17feaeca61}{swap}}(\mbox{\hyperlink{classSkipList}{SkipList}}\& other) noexcept \{}
+\DoxyCodeLine{        \mbox{\hyperlink{SkipList_8h_aee2fa879c6df5816b7e2706bdd2eaead}{std::swap}}(maxLevel, other.maxLevel);}
+\DoxyCodeLine{        \mbox{\hyperlink{SkipList_8h_aee2fa879c6df5816b7e2706bdd2eaead}{std::swap}}(skipProbability, other.skipProbability);}
+\DoxyCodeLine{        \mbox{\hyperlink{SkipList_8h_aee2fa879c6df5816b7e2706bdd2eaead}{std::swap}}(elementCount, other.elementCount);}
+\DoxyCodeLine{        \mbox{\hyperlink{SkipList_8h_aee2fa879c6df5816b7e2706bdd2eaead}{std::swap}}(head.next, other.head.next);}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        \textcolor{comment}{// Обновляем связи prev для всех узлов}}
+\DoxyCodeLine{        \textcolor{keyword}{auto} updatePrev = [](\mbox{\hyperlink{classSkipList}{SkipList}}\& sl) \{}
+\DoxyCodeLine{            Node* current = sl.head.next[0];}
+\DoxyCodeLine{            Node* prev = \&sl.head;}
+\DoxyCodeLine{            \textcolor{keywordflow}{while} (current) \{}
+\DoxyCodeLine{                current-\/>prev = prev;}
+\DoxyCodeLine{                prev = current;}
+\DoxyCodeLine{                current = current-\/>next[0];}
+\DoxyCodeLine{            \}}
+\DoxyCodeLine{        \};}
+\DoxyCodeLine{        }
+\DoxyCodeLine{        updatePrev(*\textcolor{keyword}{this});}
+\DoxyCodeLine{        updatePrev(other);}
+\DoxyCodeLine{    \}}
+\DoxyCodeLine{\};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keyword}{template} <\textcolor{keyword}{typename} KeyType, \textcolor{keyword}{typename} ValueType>}
+\DoxyCodeLine{\textcolor{keyword}{typename} \mbox{\hyperlink{classSkipList_1_1iterator}{SkipList<KeyType, ValueType>::iterator}} \mbox{\hyperlink{SkipList_8h_a40c444e3294ce6df506cf268b0557ee4}{operator+}}(}
+\DoxyCodeLine{    \textcolor{keyword}{typename} \mbox{\hyperlink{classSkipList_1_1iterator_adb028f688370bdc656371b07c661dc42}{SkipList<KeyType, ValueType>::iterator::difference\_type}} n,}
+\DoxyCodeLine{    \textcolor{keyword}{const} \textcolor{keyword}{typename} \mbox{\hyperlink{classSkipList_1_1iterator}{SkipList<KeyType, ValueType>::iterator}}\& it) \{}
+\DoxyCodeLine{    \textcolor{keywordflow}{return} it + n;}
+\DoxyCodeLine{\}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keyword}{template} <\textcolor{keyword}{typename} KeyType, \textcolor{keyword}{typename} ValueType>}
+\DoxyCodeLine{\textcolor{keywordtype}{void} \mbox{\hyperlink{SkipList_8h_aee2fa879c6df5816b7e2706bdd2eaead}{swap}}(\mbox{\hyperlink{classSkipList}{SkipList<KeyType, ValueType>}}\& lhs, \mbox{\hyperlink{classSkipList}{SkipList<KeyType, ValueType>}}\& rhs) noexcept \{}
+\DoxyCodeLine{    lhs.swap(rhs);}
+\DoxyCodeLine{\}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{preprocessor}{\#endif }\textcolor{comment}{// SKIPLIST\_H}}
+\DoxyCodeLine{}
+
+\end{DoxyCodeInclude}
+ 

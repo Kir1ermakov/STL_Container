@@ -1,0 +1,139 @@
+\hypertarget{SkipList_8h}{}\doxysection{Skip\+List.\+h File Reference}
+\label{SkipList_8h}\index{SkipList.h@{SkipList.h}}
+
+
+STL-\/совместимый контейнер Skip List (список с пропусками)  
+
+
+{\ttfamily \#include $<$vector$>$}\newline
+{\ttfamily \#include $<$stdexcept$>$}\newline
+{\ttfamily \#include $<$random$>$}\newline
+{\ttfamily \#include $<$iterator$>$}\newline
+{\ttfamily \#include $<$concepts$>$}\newline
+{\ttfamily \#include $<$cstddef$>$}\newline
+{\ttfamily \#include $<$algorithm$>$}\newline
+{\ttfamily \#include $<$type\+\_\+traits$>$}\newline
+Include dependency graph for Skip\+List.\+h\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{SkipList_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=206pt]{SkipList_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classSkipListException}{Skip\+List\+Exception}}
+\begin{DoxyCompactList}\small\item\em Базовое исключение для всех исключений \mbox{\hyperlink{classSkipList}{Skip\+List}}. \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{classDuplicateKeyException}{Duplicate\+Key\+Exception}}
+\begin{DoxyCompactList}\small\item\em Исключение, выбрасываемое при попытке добавить дублирующийся ключ \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{classKeyNotFoundException}{Key\+Not\+Found\+Exception}}
+\begin{DoxyCompactList}\small\item\em Исключение, выбрасываемое при отсутствии ключа \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{classEmptyListException}{Empty\+List\+Exception}}
+\begin{DoxyCompactList}\small\item\em Исключение, выбрасываемое при операциях с пустым контейнером \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{classInvalidIteratorException}{Invalid\+Iterator\+Exception}}
+\begin{DoxyCompactList}\small\item\em Исключение, выбрасываемое при работе с невалидным итератором \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{classSkipList}{Skip\+List$<$ Key\+Type, Value\+Type $>$}}
+\item 
+class \mbox{\hyperlink{classSkipList_1_1iterator}{Skip\+List$<$ Key\+Type, Value\+Type $>$\+::iterator}}
+\begin{DoxyCompactList}\small\item\em Итератор для \mbox{\hyperlink{classSkipList}{Skip\+List}}. \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{classSkipList_1_1const__iterator}{Skip\+List$<$ Key\+Type, Value\+Type $>$\+::const\+\_\+iterator}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$typename Key\+Type , typename Value\+Type $>$ }\\\mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::iterator \mbox{\hyperlink{SkipList_8h_a40c444e3294ce6df506cf268b0557ee4}{operator+}} (typename \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::iterator\+::difference\+\_\+type n, const typename \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::iterator \&it)
+\begin{DoxyCompactList}\small\item\em Глобальный оператор сложения для итератора \mbox{\hyperlink{classSkipList}{Skip\+List}}. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Key\+Type , typename Value\+Type $>$ }\\void \mbox{\hyperlink{SkipList_8h_aee2fa879c6df5816b7e2706bdd2eaead}{swap}} (\mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$ \&lhs, \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$ \&rhs) noexcept
+\begin{DoxyCompactList}\small\item\em Глобальная функция обмена для \mbox{\hyperlink{classSkipList}{Skip\+List}}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+STL-\/совместимый контейнер Skip List (список с пропусками) 
+
+Реализация контейнера Skip List в стиле STL для C++20. Обеспечивает O(log n) среднюю сложность для вставки, поиска и удаления.
+
+\begin{DoxyAuthor}{Author}
+STL Container Project 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+2024 
+\end{DoxyDate}
+\begin{DoxyVersion}{Version}
+1.\+0 
+\end{DoxyVersion}
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{SkipList_8h_a40c444e3294ce6df506cf268b0557ee4}\label{SkipList_8h_a40c444e3294ce6df506cf268b0557ee4}} 
+\index{SkipList.h@{SkipList.h}!operator+@{operator+}}
+\index{operator+@{operator+}!SkipList.h@{SkipList.h}}
+\doxysubsubsection{\texorpdfstring{operator+()}{operator+()}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+\mbox{\hyperlink{classSkipList}{Skip\+List}}$<$Key\+Type, Value\+Type$>$\+::iterator operator+ (\begin{DoxyParamCaption}\item[{typename \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::iterator\+::difference\+\_\+type}]{n,  }\item[{const typename \mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$\+::iterator \&}]{it }\end{DoxyParamCaption})}
+
+
+
+Глобальный оператор сложения для итератора \mbox{\hyperlink{classSkipList}{Skip\+List}}. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Key\+Type} & Тип ключа \\
+\hline
+{\em Value\+Type} & Тип значения \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em n} & Смещение \\
+\hline
+{\em it} & Итератор \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Новый итератор, смещенный на n позиций
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Позволяет использовать синтаксис\+: n + it 
+\end{DoxyNote}
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
+\mbox{\Hypertarget{SkipList_8h_aee2fa879c6df5816b7e2706bdd2eaead}\label{SkipList_8h_aee2fa879c6df5816b7e2706bdd2eaead}} 
+\index{SkipList.h@{SkipList.h}!swap@{swap}}
+\index{swap@{swap}!SkipList.h@{SkipList.h}}
+\doxysubsubsection{\texorpdfstring{swap()}{swap()}}
+{\footnotesize\ttfamily template$<$typename Key\+Type , typename Value\+Type $>$ \\
+void swap (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$ \&}]{lhs,  }\item[{\mbox{\hyperlink{classSkipList}{Skip\+List}}$<$ Key\+Type, Value\+Type $>$ \&}]{rhs }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+
+
+Глобальная функция обмена для \mbox{\hyperlink{classSkipList}{Skip\+List}}. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Key\+Type} & Тип ключа \\
+\hline
+{\em Value\+Type} & Тип значения \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em lhs} & Первый контейнер \\
+\hline
+{\em rhs} & Второй контейнер\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+Вызывает метод \mbox{\hyperlink{SkipList_8h_aee2fa879c6df5816b7e2706bdd2eaead}{swap()}} контейнера 
+\end{DoxyNote}
+\begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{_2media_2sf_spbu_stlContainer_2SkipList_8h-example}{/media/sf\+\_\+spbu\+\_\+stl\+Container/\+Skip\+List.\+h}}.\end{Desc}
